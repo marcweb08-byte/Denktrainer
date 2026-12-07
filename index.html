@@ -107,7 +107,20 @@ praxis:{n:'Praxis & Test',w:.8,d:'Aufgabe wie aus Einstellungstests, aber mit ec
 fremd:{n:'Fremdsprache',w:.8,d:'Kurze Aufgabe in der Fremdsprache: realistische Nachricht beantworten, Situation beschreiben oder etwas idiomatisch übersetzen. Aufgabe in der Fremdsprache stellen.'},
 technik:{n:'Technik anwenden',x:1},debatte:{n:'Debatte',x:1},abruf:{n:'Abruf aus dem Gedächtnis',x:1},rolle:{n:'Rollenspiel',x:1},mission:{n:'Praxis-Mission',x:1}
 };
+Object.assign(CATS,{mathe:{n:'Mathe',x:1},physik:{n:'Physik',x:1},deduktion:{n:'Deduktion & Wissen',x:1}});
 const DAILY=Object.keys(CATS).filter(k=>!CATS[k].x);
+const BLK=['wort','mathe','physik','argument','deduktion'];
+const BLKN={wort:'Neues Wort',mathe:'Mathe',physik:'Physik',argument:'Argumentieren',deduktion:'Deduktion & Wissen'};
+const MATHE_ABI=['Termumformungen, Klammern und Bruchterme','Lineare Gleichungen und Gleichungssysteme','Potenzen, Wurzeln und Potenzgesetze','Lineare Funktionen: Steigung und Achsenabschnitt','Quadratische Funktionen und pq-Formel','Polynomfunktionen: Nullstellen und Symmetrie','Exponentialfunktionen und Wachstum','Logarithmus und Exponentialgleichungen','Trigonometrie: sin, cos, tan am Einheitskreis','Funktionen verschieben, strecken, spiegeln','Änderungsrate und Ableitungsbegriff','Ableitungsregeln: Potenz-, Summen-, Faktorregel','Produkt- und Kettenregel','Ableitung von e-Funktion, ln, sin und cos','Monotonie, Extrempunkte und Wendepunkte','Kurvendiskussion komplett','Extremwertprobleme (Optimierung)','Funktionsscharen und Steckbriefaufgaben','Stammfunktionen und unbestimmtes Integral','Bestimmtes Integral und Hauptsatz','Flächen unter und zwischen Graphen','Integral in Anwendungen (Bestand aus Änderungsrate)','Vektoren: Darstellung, Betrag, Rechenregeln','Linearkombination, Kollinearität (u⃗1 = t·u⃗2) und lineare Abhängigkeit','Geraden in Parameterform','Lagebeziehungen von Geraden: parallel, identisch, schneidend, windschief','Ebenen: Parameter-, Normalen- und Koordinatenform','Skalarprodukt, Orthogonalität und Winkel','Lagebeziehungen Gerade–Ebene und Ebene–Ebene','Abstände: Punkt–Ebene, Punkt–Gerade, windschiefe Geraden','Lineare Gleichungssysteme mit dem Gauß-Verfahren','Matrizen und Übergangsprozesse','Wahrscheinlichkeit: Grundbegriffe und Baumdiagramme','Bedingte Wahrscheinlichkeit und Vierfeldertafel','Zufallsgröße, Erwartungswert und Standardabweichung','Binomialverteilung','Hypothesentest','Normalverteilung'];
+const MATHE_UNI=['Beweistechniken: direkt, Widerspruch, Induktion','Mengen, Abbildungen, injektiv und surjektiv','Folgen und Grenzwerte (ε-Definition)','Reihen und Konvergenzkriterien','Stetigkeit','Differenzierbarkeit und Mittelwertsatz','Taylorreihen und Näherungen','Integration: Substitution und partielle Integration','Uneigentliche Integrale','Komplexe Zahlen','Vektorräume, Basis und Dimension','Lineare Abbildungen und Matrizen','Determinanten','Eigenwerte und Eigenvektoren','Gewöhnliche Differentialgleichungen 1. Ordnung','Lineare DGL 2. Ordnung (Schwingungen)','Funktionen mehrerer Variablen und partielle Ableitungen','Gradient, Extrema mit Nebenbedingungen (Lagrange)','Mehrfachintegrale','Fourier-Reihen','Laplace-Transformation','Numerische Verfahren: Newton, Euler'];
+const MATHE=[...MATHE_ABI,...MATHE_UNI];
+const PHYS_SCHULE=['Größen, Einheiten und Dimensionsanalyse','Gleichförmige und beschleunigte Bewegung','Newtonsche Gesetze','Kräfte: Gewicht, Reibung, Federkraft, schiefe Ebene','Arbeit, Energie und Leistung','Energieerhaltung','Impuls und Stöße','Kreisbewegung und Zentripetalkraft','Drehmoment, Hebel und Gleichgewicht','Gravitation und Planetenbahnen','Druck, Hydrostatik und Auftrieb','Temperatur, Wärme und innere Energie','Hauptsätze der Thermodynamik und Wärmekraftmaschinen','Strom, Spannung, Widerstand (Ohmsches Gesetz)','Reihen- und Parallelschaltung, Kirchhoff','Elektrische Leistung und Energie','Elektrisches Feld und Kondensator','Magnetfeld und Lorentzkraft','Elektromotor','Induktion, Generator und Transformator','Mechanische Schwingungen','Elektromagnetischer Schwingkreis','Wellen: Ausbreitung, Interferenz, Beugung','Schall und Doppler-Effekt','Optik: Reflexion, Brechung, Linsen','Licht als Welle: Doppelspalt und Gitter','Photoeffekt: Licht als Teilchen','Atommodelle und Energieniveaus','Quantenphysik: Welle-Teilchen-Dualismus, Unschärfe','Radioaktivität und Kernphysik','Spezielle Relativitätstheorie: Grundidee'];
+const PHYS_VERT=['Halbleiter, Diode und Transistor','Sensoren: wie Messen funktioniert','Regelungstechnik: Rückkopplung','Wärmeübertragung: Leitung, Konvektion, Strahlung','Festigkeit: Spannung, Dehnung, Elastizität','Strömungsmechanik: Bernoulli und Auftrieb am Flügel','Akku, Batterie und Elektrochemie','Laser','Elektromagnetische Wellen: Funk, WLAN, GPS','Erfinden mit Physik: vom Prinzip zur Konstruktion'];
+const PHYSIK=[...PHYS_SCHULE,...PHYS_VERT];
+const ARGL=['Behauptung, Begründung, Beleg','PREP: Point, Reason, Example, Point','Ethos, Pathos, Logos','Kernaussage zuerst (BLUF)','Das stärkste Gegenargument vorwegnehmen','Steelmanning','Strohmann erkennen und kontern','Falsches Dilemma','Dammbruchargument','Whataboutism','Framing','Ankereffekt in Verhandlungen','Sokratisches Fragen','Gegenfrage statt Antwort','Konsequenzen aufzeigen','Analogien richtig nutzen','Beweislast verteilen','Korrelation ist nicht Kausalität','Motte-and-Bailey','Gish-Galopp kontern','Autoritätsargument prüfen','Ruhig bleiben, wenn der andere persönlich wird','Zugeständnisse nutzen (Ja-Leiter)','Zahlen und Belege überzeugend einsetzen','Geschichten statt Statistik','Einwände umdeuten (Reframing)','Pausen und Schweigen','Den Schluss selbst ziehen lassen','Verhandeln: Interessen statt Positionen','Schopenhauer: Die Erweiterung','Schopenhauer: Konsequenzmacherei','Schopenhauer: Retorsio (Umkehrung)','Schopenhauer: Ins Allgemeine ausweichen'];
+const DEDL_OLD=['Beobachten statt nur sehen: Details systematisch erfassen','Abduktion: Schluss auf die beste Erklärung','Baseline und Abweichung','Mehrere Hypothesen gleichzeitig halten','Ausschlussprinzip','Bayes im Kopf: Vorwissen plus Indiz','Hände, Kleidung und Schuhe lesen','Sprache und Wortwahl als Indiz','Zeitlinien rekonstruieren','Bestätigungsfehler vermeiden','Was fehlt, ist auch ein Indiz','Motiv, Mittel, Gelegenheit','Kalte Deduktion vs. Barnum-Effekt','Wahrscheinlichkeiten statt Gewissheiten','Gedächtnispalast für Details'];
+const DEDL=['Händigkeit erkennen: Uhr, Abnutzung, Tintenspuren, Haltung','Hände lesen: Hornhaut, Schwielen, Nägel, Verfärbungen','Beruf an Händen und Haltung erkennen','Kleidung und Schuhe: Abnutzung verrät Gewohnheiten','Bräune- und Druckstellen: Brille, Uhr, Ring, Helm','Körperhaltung und Gang: Training, Beruf, Verletzungen','Sprache und Fachwörter: Herkunft und Beruf','Gegenstände am Körper: Stifte, Schlüssel, Werkzeuge, Handy','Baseline und Abweichung im Verhalten','Abduktion: die beste Erklärung für alle Indizien','Mehrere Hypothesen gleichzeitig halten','Was fehlt, ist auch ein Indiz','Wahrscheinlichkeiten statt Gewissheiten','Barnum-Effekt: was keine echte Deduktion ist','Indizien kombinieren: erst einzeln, dann das Gesamtbild'];
+const WISSEN=['Geschichte','Wirtschaft und Geld','Recht im Alltag','Biologie und Körper','Chemie im Alltag','Geografie und Geopolitik','Technikgeschichte','Psychologie','Politik und Staat','Kunst und Kultur','Astronomie','Philosophie','Medizin','Sprache und Etymologie'];
 const MOD={
 eristik:{n:'Kunstgriffe: Schopenhauer',l:['Die Erweiterung','Die Homonymie','Relativ Gesagtes absolut nehmen','Prämissen verdeckt vorbereiten','Falsche Prämissen nutzen','Verdeckte Petitio principii','Viele Fragen auf einmal','Den Gegner zornig machen','Fragen in verwürfelter Ordnung','Das Gegenteil fragen','Induktion durch Einzelzugeständnisse','Gleichnisse und Namen günstig wählen','Den Gegensatz grell machen','Triumph ausrufen trotz Niederlage','Den paradoxen Satz unterschieben','Argumentum ad hominem ex concessis','Die feine Unterscheidung','Den Gang der Debatte unterbrechen','Ins Allgemeine ausweichen','Den Schluss selbst ziehen','Scheinargument mit Scheinargument','Petitio principii vorwerfen','Zur Übertreibung reizen','Konsequenzmacherei','Die Instanz (Gegenbeispiel)','Retorsio argumenti (Umkehrung)','Nachhaken, wo der Gegner bös wird','Argumentum ad auditores','Die Diversion','Argumentum ad verecundiam (Autorität)','Ironische Inkompetenz','Verhasste Kategorie zuordnen','In der Theorie richtig, in der Praxis falsch','Bei Ausweichen nachbohren','Den Willen statt den Verstand ansprechen','Mit Wortschwall verblüffen','Schlechten Beweis widerlegen, Sache für widerlegt erklären','Persönlich werden (und das Gegenmittel)']},
 rhetorik:{n:'Fehlschlüsse & Manipulation',l:['Strohmann','Steelmanning als Gegenmittel','Falsches Dilemma','Dammbruchargument','Whataboutism und Tu quoque','Gish-Galopp','Motte-and-Bailey','Torpfosten verschieben','Suggestivfragen und Fangfragen','Framing','Ankereffekt','Foot-in-the-door','Door-in-the-face','Reziprozität als Hebel','Künstliche Knappheit','Social Proof','Autorität und Uniform','Liebesbombe und Schmeichelei','Gaslighting erkennen','Korrelation ist nicht Kausalität','Survivorship Bias','Bestätigungsfehler','Schweigen und Pausen als Waffe','Gegenfrage statt Antwort','Sokratisches Fragen']},
@@ -120,7 +133,7 @@ const MISSIONS=['Stell heute einer Person, mit der du sonst nur kurz redest, ein
 const PRIO='Priorität nach Alltagsnutzen: 1. Smalltalk und souveränes Gesprächsverhalten, 2. sich präzise, geordnet und schön ausdrücken, 3. klar denken und Probleme lösen, 4. überzeugen, argumentieren, Kunstgriffe erkennen und kontern, danach der Rest.';
 const PRESETS={groq:{base:'https://api.groq.com/openai/v1',model:'openai/gpt-oss-120b'},gemini:{base:'https://generativelanguage.googleapis.com/v1beta/openai',model:'gemini-flash-lite-latest'},openrouter:{base:'https://openrouter.ai/api/v1',model:'openai/gpt-oss-120b:free'},eigen:{base:'',model:''}};
 const GOALS='Logischer denken (Mathe, Physik, Mechatronik) und bei jedem Problem sehr gute Lösungsansätze finden. Smalltalk sicher beherrschen. Gedanken geordnet, präzise und schön ausdrücken, auch Prompts. In Alltagssituationen (Stress, Ärger) souverän reagieren. Argumentieren, überzeugen, Diskussionen gewinnen, Rhetorische Kunstgriffe, Fehlschlüsse und Manipulation (z. B. Schopenhauer, aber nicht nur) erkennen, kontern und selbst beherrschen. Menschen analysieren, Profile erstellen, Fälle lösen, das Gesamtbild sehen. Rechtschreibung, Fremdsprache, Allgemeinwissen, Einstellungstests. Nicht nur Oberfläche, sondern Fortgeschrittenes, das die wenigsten können, und es wirklich anwenden können.';
-const DEF={set:{prov:'groq',base:PRESETS.groq.base,model:PRESETS.groq.model,key:'',min:20,words:1,lang:'Englisch',name:'Marc',about:'18 Jahre, duales Maschinenbau-Studium, Freelance-Webentwickler, Ju-Jutsu-Trainerassistent.',cats:Object.fromEntries(DAILY.map(k=>[k,true]))},goals:GOALS,days:{},res:[],words:[],lvl:{},ana:null,plan:null,tech:{},techN:0,chat:[],deb:null,ctx:null,profil:'',err:{},tut:null,topics:{},lastCycle:'',paths:[],missions:{},rp:null,lastBackup:'',goalQ:null};
+const DEF={set:{prov:'groq',base:PRESETS.groq.base,model:PRESETS.groq.model,key:'',min:20,words:1,lang:'Englisch',name:'Marc',about:'18 Jahre, duales Maschinenbau-Studium, Freelance-Webentwickler, Ju-Jutsu-Trainerassistent.',cats:Object.fromEntries(DAILY.map(k=>[k,true]))},goals:GOALS,days:{},res:[],words:[],lvl:{},ana:null,plan:null,tech:{},techN:0,chat:[],deb:null,ctx:null,profil:'',err:{},tut:null,topics:{},lastCycle:'',paths:[],missions:{},rp:null,lastBackup:'',goalQ:null,curr:{mathe:0,physik:0,argument:0,deduktion:0,ok:{},tries:{},last:{}}};
 const GOALQ=[
 {ziel:'Überzeugen, argumentieren und Diskussionen gewinnen; rhetorische Kunstgriffe, Fehlschlüsse und Manipulation erkennen und kontern',vorbild:'Top-Strafverteidiger bzw. Prozessanwalt',wofuer:'Diskussionen, Verhandlungen, Kunden, Bewerbungen',niveau:'in 3 Monaten deutlich überzeugender, Tricks sofort erkennen'},
 {ziel:'Logisch denken und technische Probleme in Mathe, Physik und Mechatronik mit sehr guten Lösungsansätzen lösen; eigene Konstruktionen entwickeln',vorbild:'Entwicklungsingenieur / Erfinder (wie Tony Stark, real: Spitzen-Ingenieur)',wofuer:'Maschinenbau-Studium, eigene Projekte',niveau:'in 6 Monaten Probleme strukturiert und kreativ lösen'},
@@ -133,7 +146,7 @@ const enc=new TextEncoder(),dec=new TextDecoder();
 const b64=buf=>{const u=new Uint8Array(buf);let s='';for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode.apply(null,u.subarray(i,i+32768));return btoa(s)};
 const unb64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 async function derive(pass,salt){const base=await crypto.subtle.importKey('raw',enc.encode(pass),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:310000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
-function merge(L){const s=Object.assign(structuredClone(DEF),L||{});s.set=Object.assign(structuredClone(DEF.set),L?.set);s.set.cats=Object.assign(structuredClone(DEF.set.cats),L?.set?.cats);if(!PRESETS[s.set.prov])s.set.prov='eigen';
+function merge(L){const s=Object.assign(structuredClone(DEF),L||{});s.curr=Object.assign(structuredClone(DEF.curr),L?.curr||{});s.set=Object.assign(structuredClone(DEF.set),L?.set);s.set.cats=Object.assign(structuredClone(DEF.set.cats),L?.set?.cats);if(!PRESETS[s.set.prov])s.set.prov='eigen';s.set.blk=Object.assign({wort:true,mathe:true,physik:true,argument:true,deduktion:true},s.set.blk||{});
   const bad=(s.paths||[]).filter(p=>!p.titel||!Array.isArray(p.bausteine)||p.bausteine.length<3);
   if(bad.length){s.goalQ=s.goalQ||[];bad.forEach(p=>{if(p.ziel&&!s.goalQ.some(g=>g.ziel===p.ziel))s.goalQ.push({ziel:p.ziel,vorbild:p.vorbild||'',wofuer:'',niveau:''})});s.paths=s.paths.filter(p=>!bad.includes(p))}
   return s}
@@ -178,7 +191,7 @@ const prof=()=>`Nutzer: ${S.set.name}, ${S.set.about}\nZiele: ${S.goals}${pathCt
 /* ================= KI ================= */
 function fixJ(t){let o='',q=false,e=false;for(const ch of t){if(q){if(e){e=false;o+=ch;continue}if(ch==='\\'){e=true;o+=ch;continue}if(ch==='"'){q=false;o+=ch;continue}if(ch==='\n'){o+='\\n';continue}if(ch==='\r')continue;if(ch==='\t'){o+='\\t';continue}o+=ch}else{if(ch==='"')q=true;o+=ch}}return o.replace(/,\s*([}\]])/g,'$1')}
 function parseJ(c){c=String(c).replace(/<think>[\s\S]*?<\/think>/g,'').replace(/```(json)?/g,'');const ia=c.indexOf('['),io=c.indexOf('{');const arr=ia>=0&&(io<0||ia<io);const a=arr?ia:io,b=arr?c.lastIndexOf(']'):c.lastIndexOf('}');if(a<0||b<a)throw new Error('BADJSON');const t=c.slice(a,b+1);try{return JSON.parse(t)}catch(e){try{return JSON.parse(fixJ(t))}catch(e2){throw new Error('BADJSON')}}}
-const VER='25';
+const VER='27';
 const GMODELS=['gemini-flash-lite-latest','gemini-3.1-flash-lite','gemini-3.5-flash-lite','gemini-2.5-flash-lite','gemini-flash-latest'];
 let lastCall=0;
 const waitVisible=()=>document.hidden?new Promise(r=>{const f=()=>{if(!document.hidden){document.removeEventListener('visibilitychange',f);r()}};document.addEventListener('visibilitychange',f)}):Promise.resolve();
@@ -268,7 +281,68 @@ async function genTasks(slots,per){
   if(!out.length)throw new Error('Das Modell hat keine Aufgaben geliefert. Nochmal versuchen.');
   return out;
 }
+function svgClean(src){
+  try{if(!src||!/<svg/i.test(src))return '';
+    const doc=new DOMParser().parseFromString(src.slice(src.indexOf('<svg')),'image/svg+xml');const root=doc.documentElement;if(root.nodeName!=='svg'||doc.querySelector('parsererror'))return '';
+    const okT=new Set(['svg','g','line','path','circle','ellipse','rect','polyline','polygon','text','tspan','defs','marker','title']);
+    const okA=/^(viewBox|width|height|x|y|x1|x2|y1|y2|cx|cy|r|rx|ry|d|points|fill|stroke|stroke-width|stroke-dasharray|font-size|font-weight|text-anchor|dominant-baseline|transform|opacity|marker-end|marker-start|markerWidth|markerHeight|refX|refY|orient|id|xmlns)$/;
+    const walk=el=>{[...el.children].forEach(c=>{if(!okT.has(c.nodeName)){c.remove();return}[...c.attributes].forEach(a=>{if(!okA.test(a.name)||/url\((?!#)|javascript/i.test(a.value))c.removeAttribute(a.name)});walk(c)});};
+    [...root.attributes].forEach(a=>{if(!okA.test(a.name))root.removeAttribute(a.name)});walk(root);
+    root.setAttribute('style','width:100%;height:auto;max-height:260px;color:var(--ink)');
+    return new XMLSerializer().serializeToString(root).replace(/(fill|stroke)="(black|#000|#000000)"/g,'$1="currentColor"');
+  }catch(e){return ''}
+}
+const blkSys=()=>`Du bist ein exzellenter Privatlehrer. ${prof()}
+Stil: klar, konkret, gründlich genug, dass er es wirklich versteht, aber ohne Füllwörter. Erst verständlich erklären, IMMER mit konkretem Beispiel, wenn irgend möglich mit Skizze (er lernt besser mit Bildern), dann üben. Keine Floskeln. Formeln als Klartext mit Unicode (x², √, ·, ≤, →, Vektoren als u⃗), KEIN LaTeX. Antworte ausschließlich mit gültigem JSON auf Deutsch.`;
+const fmt=(w,z)=>BLKFMT.replace('WORTZAHL',`max. ${w} Wörter`).replace('ZEIT',z);
+const BLKFMT=`{"titel":"...","erklaerung":"WORTZAHL","beispiel":"immer ein konkretes Beispiel, bei Mathe/Physik vollständig durchgerechnet","schritte":["Vorgehen bzw. Ursache-Wirkungs-Kette in 3-7 Schritten"],"svg":"wenn irgend möglich eine Skizze: einfaches <svg viewBox='0 0 320 220' xmlns='http://www.w3.org/2000/svg'> mit line, rect, path, circle, polygon und text-Beschriftungen (gut lesbar, font-size 12-14), sonst leerer String","aufgabe":"EINE Übung, in ZEIT lösbar, ohne Lösung","tipp":"Denkanstoß ohne Lösung","kriterien":"woran eine sehr gute Antwort erkennbar ist, inkl. vollständiger richtiger Lösung"}`;
+async function genBlock(k,wdh){
+  const C=S.curr,tr=C.tries[k]||0,okc=C.ok[k]||0,last=C.last[k]||'';
+  let user,thema='',idx=C[k]??0;
+  const again=tr?`Er hat dieses Thema beim letzten Mal noch nicht sicher verstanden${last?` (Fehler: ${last})`:''}. Erkläre es diesmal ANDERS: anderer Zugang, anderes Beispiel, noch einfacher. `:'';
+  const harder=okc?'Er hat es schon einmal gut gelöst: nimm jetzt einen anderen oder schwierigeren Aspekt des Themas. ':'';
+  if(k==='wort'){
+    user=`Zeit: ca. 1 Minute, kurz halten. Bring ihm genau EIN neues, anspruchsvolles, im Alltag nützliches deutsches Wort bei (Niveau wie eloquent, lakonisch, ambivalent, prägnant). Nicht diese: ${S.words.map(w=>w.w).slice(-300).join(', ')||'-'}.\nFormat: {"titel":"das Wort","erklaerung":"Bedeutung in 1-2 Sätzen und Herkunft in einem Halbsatz","schritte":["wann und wo man es benutzt (Stilebene)","typische Wortverbindung","Verwechslungsgefahr oder Gegenteil"],"beispiel":"2 kurze, natürliche Beispielsätze","svg":"","aufgabe":"Bilde einen eigenen Satz aus deinem Alltag mit dem Wort.","tipp":"...","kriterien":"Wort korrekt in Bedeutung und Grammatik verwendet, natürlich klingend"}`;
+  }else if(k==='mathe'){
+    if(wdh&&idx>0){idx=Math.max(0,idx-1-Math.floor(Math.random()*Math.min(5,idx)))}
+    thema=MATHE[Math.min(idx,MATHE.length-1)];
+    user=`${wdh?'WIEDERHOLUNG eines früheren Themas, kurze Auffrischung. ':''}Mathe-Thema: "${thema}" (${idx<MATHE_ABI.length?'Abitur-Niveau':'Uni-Niveau, Ingenieurmathematik'}). ${again}${harder}
+Zeit für diesen Block: ca. 3 Minuten. Erkläre gründlich: was es ist, warum es so funktioniert und wofür man es braucht. Dann ein vollständig durchgerechnetes Beispiel und das Vorgehen als Schritte (so wie z. B. "Parallelität prüfen: gilt u⃗1 = t·u⃗2, ist also ein Richtungsvektor ein Vielfaches des anderen? Dann Punktprobe: liegt der Stützpunkt auf der anderen Geraden?"). Liefere eine Skizze als SVG (Graph, Vektoren, Geraden, Flächen, Baumdiagramm) mit Beschriftung. Dann EINE Übungsaufgabe auf Abi- bzw. Klausurniveau, in ca. 2 Minuten lösbar.\nFormat: ${fmt(150,'ca. 2 Minuten')}`;
+  }else if(k==='physik'){
+    if(wdh&&idx>0){idx=Math.max(0,idx-1-Math.floor(Math.random()*Math.min(5,idx)))}
+    thema=PHYSIK[Math.min(idx,PHYSIK.length-1)];
+    user=`${wdh?'WIEDERHOLUNG eines früheren Themas, kurze Auffrischung. ':''}Physik-Thema: "${thema}" (${idx<PHYS_SCHULE.length?'Schulphysik bis Abitur, aber mit echtem Verständnis':'Vertiefung: wie Technik funktioniert'}). ${again}${harder}
+Zeit für diesen Block: ca. 3 Minuten. Ziel: wirklich verstehen, WARUM es so ist und wie Technik damit funktioniert, damit er später selbst Dinge entwickeln kann. Erkläre den Mechanismus als Ursache-Wirkungs-Kette, so konkret wie in diesem Beispiel zur LED: "Halbleiter wird dotiert. n-Schicht: Fremdatome mit einem Elektron zu viel. p-Schicht: Fremdatome mit einem Elektron zu wenig, also Löcher, die sich wie frei bewegliche positive Ladungen verhalten. In Durchlassrichtung werden Elektronen und Löcher aufeinander zu getrieben. In der Grenzschicht rekombinieren sie: Das Elektron fällt auf ein niedrigeres Energieniveau, die Energiedifferenz wird als Photon abgegeben. Die Größe dieser Energielücke bestimmt die Farbe." Dann die Formel mit Einheiten, ein Technik-Beispiel, eine Skizze als SVG (Aufbau, Kräfte, Feldlinien, Schaltung, Energieniveaus) und die Kette als Schritte. Übung abwechselnd: Mechanismus in eigenen Worten erklären, rechnen, oder "wie würdest du X bauen/verbessern", in ca. 2 Minuten lösbar.\nFormat: ${fmt(170,'ca. 2 Minuten')}`;
+  }else if(k==='argument'){
+    thema=ARGL[idx%ARGL.length];
+    user=`Argumentationstechnik: "${thema}". ${again}Erkläre kurz, was sie ist und warum sie wirkt, ein Beispiel als kurzer Dialog, Schritte zur Anwendung und wie man sie erkennt bzw. kontert. Zeit für diesen Block: ca. 1,5 Minuten. Übung: eine konkrete Alltagssituation, in der er in 3-5 Sätzen argumentiert oder kontert.\nFormat: ${fmt(80,'ca. 1 Minute')}`;
+  }else{
+    thema=DEDL[idx%DEDL.length];const dom=WISSEN[(S.res.length+new Date().getDate())%WISSEN.length];
+    user=`Deduktion wie Sherlock Holmes: Menschen lesen. Technik: "${thema}". Zeit: ca. 1,5 Minuten. Erkläre kurz, welche konkreten Hinweise es gibt und was sie bedeuten (mit realistischen Wahrscheinlichkeiten, nicht als Gewissheit, und was echte Forschung bzw. Praxis dazu sagt). Ein Beispiel. Liefere IMMER eine Skizze als SVG: eine einfache Figur, Hand oder Szene mit markierten und beschrifteten Indizien (z. B. Uhr am rechten Handgelenk, Tintenfleck an der linken Handkante, Schwielen, abgelaufene Schuhsohle). Dazu ein Wissenshappen aus "${dom}" im Feld "wissen" (2 Sätze). Übung: Beschreibe eine Person so konkret, als sähe er sie (5-7 Sätze, mit unscheinbaren Hinweisen). Er soll ableiten, z. B. Beruf, Links- oder Rechtshänder, Hobby, woher sie gerade kommt, und jede Schlussfolgerung mit Indiz und Wahrscheinlichkeit begründen. Eindeutig genug lösbar.\nFormat: ${fmt(90,'ca. 1 Minute').replace('"aufgabe"','"wissen":"Wissenshappen, 2 Sätze","aufgabe"')}`;
+  }
+  let b=await ai(blkSys(),user);if(Array.isArray(b))b=b[0]||{};
+  if(!b.aufgabe||!b.erklaerung){b=await ai(blkSys(),user+'\nWICHTIG: genau EIN Objekt mit allen Feldern.');if(Array.isArray(b))b=b[0]||{}}
+  if(!b.aufgabe)throw new Error('Gemini hat einen unvollständigen Block geliefert. Bitte nochmal tippen.');
+  return{kat:k,blk:1,titel:b.titel||thema,thema,idx,wdh:!!wdh,erklaerung:b.erklaerung,beispiel:b.beispiel,schritte:Array.isArray(b.schritte)?b.schritte:[],svg:svgClean(b.svg),wissen:b.wissen||'',aufgabe:b.aufgabe,tipp:b.tipp,kriterien:b.kriterien,ans:'',grade:null,showTip:false,...(k==='wort'?{wort:b.titel,bedeutung:b.erklaerung+(b.beispiel?'\n'+b.beispiel:'')}:{})};
+}
+async function makeLern(){
+  const t=today(),K=progK,ks=BLK.filter(k=>S.set.blk[k]!==false),wdh=new Date().getDay()===0;
+  let D=S.days[t];if(!D||D.type!=='lern'){D=S.days[t]={type:'lern',tasks:[],want:ks.length}}
+  D.want=ks.length;save();
+  for(const k of ks){if(D.tasks.some(x=>x.kat===k))continue;setProg(`${BLKN[k]} wird vorbereitet (${D.tasks.length+1}/${ks.length}) …`,K);const b=await genBlock(k,wdh&&(k==='mathe'||k==='physik'));D.tasks.push(b);D.tasks.sort((a,b2)=>BLK.indexOf(a.kat)-BLK.indexOf(b2.kat));save();if(view==='heute')render()}
+  setProg('',K);
+}
+async function reexplain(i){
+  const t=S.days[today()].tasks[i];
+  const b=await ai(blkSys(),`Er hat diese Erklärung nicht verstanden. Erkläre "${t.titel}" komplett anders: anderer Zugang, einfachere Sprache, ein greifbares Beispiel aus Technik oder Alltag. Die Übungsaufgabe bleibt: ${t.aufgabe}\nBisherige Erklärung: ${t.erklaerung}\nFormat: {"erklaerung":"max. 90 Wörter","beispiel":"...","schritte":["..."],"svg":"optional einfaches SVG oder leer"}`);
+  if(b.erklaerung){t.erklaerung=b.erklaerung;t.beispiel=b.beispiel||t.beispiel;if(Array.isArray(b.schritte)&&b.schritte.length)t.schritte=b.schritte;const sv=svgClean(b.svg);if(sv)t.svg=sv;t.re=(t.re||0)+1;save()}
+}
+async function skipTopic(i){
+  const d=S.days[today()],t=d.tasks[i],k=t.kat;S.curr[k]=(t.idx??S.curr[k])+1;S.curr.ok[k]=0;S.curr.tries[k]=0;save();
+  const nb=await genBlock(k,false);d.tasks[i]=nb;save();
+}
 async function makeDay(type){
+  if(type!=='test')return makeLern();
   const t=today();
   if(type==='test'){
     const K=progK,all=DAILY.filter(k=>S.set.cats[k]).map(k=>({k,lv:3}));
@@ -316,7 +390,7 @@ async function grade(i){
 ${prof()}
 Antworte ausschließlich mit gültigem JSON auf Deutsch.`;
   const known=Object.keys(S.err).slice(-60).join('; ')||'keine';
-  const user=`Kategorie: ${CATS[t.kat].n} (Stufe ${lvl(t.kat).toFixed(1)}/5)\nAufgabe: ${t.aufgabe}\n${t.wort?`Wort: ${t.wort}\nKorrekte Bedeutung: ${t.bedeutung}\n`:''}${t.tech?`Geübte Technik: ${S.tech[t.tech]?.titel}: ${S.tech[t.tech]?.kern}\n`:''}${t.err?`Diese Aufgabe trainiert gezielt den Fehler "${t.err}". Nenne ihn in fehlertypen nur, wenn er wieder auftritt.\n`:''}${t.transfer?`Versteckt nützliche, früher gelernte Technik: "${t.transfer}". Bewerte mit, ob er sie erkannt oder genutzt hat, und erwähne es.\n`:''}${t.blitz?'Unter Zeitdruck geschrieben (45 Sekunden): Bewerte Reaktionsqualität und Wirkung, nicht Länge oder Ausführlichkeit.\n':''}${t.spoken?'Die Antwort wurde per Diktat GESPROCHEN: Bewerte sie als gesprochene Sprache (Struktur, Füllwörter, Klarheit, Wirkung), ignoriere Zeichensetzung und Groß-/Kleinschreibung.\n':''}${['logik','praxis','wissen'].includes(t.kat)?'Rechne bzw. leite die Lösung zuerst selbst vollständig und sorgfältig her (Einheiten, Zwischenschritte), bevor du bewertest. Bewerte erst danach.\n':''}Bewertungskriterien: ${t.kriterien}\n\nAntwort:\n"""${t.ans}"""\n\nBereits bekannte Fehlertypen (gleiche Bezeichnung wiederverwenden, wenn passend): ${known}\n\nFormat:\n{"punkte":ganze Zahl 0-10,"fazit":"ein Satz","gut":"was wirklich gut war","besser":"konkret, was fehlt oder falsch ist und wie es besser geht","profi":"was ein Profi zusätzlich gesehen oder gemacht hätte","fehler":["falsch → richtig"],"fehlertypen":["kurze, stabile Bezeichnung jedes Fehlers, der wiederkehren kann, z. B. 'Komma vor Nebensatz', 'Grenzfälle nicht geprüft', 'Bedürfnis des Gegenübers ignoriert', 'zu lang statt auf den Punkt'"],"muster":"eine starke Beispielantwort bzw. die Lösung mit Weg"}`;
+  const user=`Kategorie: ${CATS[t.kat].n} (Stufe ${lvl(t.kat).toFixed(1)}/5)\nAufgabe: ${t.aufgabe}\n${t.wort?`Wort: ${t.wort}\nKorrekte Bedeutung: ${t.bedeutung}\n`:''}${t.tech?`Geübte Technik: ${S.tech[t.tech]?.titel}: ${S.tech[t.tech]?.kern}\n`:''}${t.err?`Diese Aufgabe trainiert gezielt den Fehler "${t.err}". Nenne ihn in fehlertypen nur, wenn er wieder auftritt.\n`:''}${t.transfer?`Versteckt nützliche, früher gelernte Technik: "${t.transfer}". Bewerte mit, ob er sie erkannt oder genutzt hat, und erwähne es.\n`:''}${t.blitz?'Unter Zeitdruck geschrieben (45 Sekunden): Bewerte Reaktionsqualität und Wirkung, nicht Länge oder Ausführlichkeit.\n':''}${t.spoken?'Die Antwort wurde per Diktat GESPROCHEN: Bewerte sie als gesprochene Sprache (Struktur, Füllwörter, Klarheit, Wirkung), ignoriere Zeichensetzung und Groß-/Kleinschreibung.\n':''}${['logik','praxis','wissen','mathe','physik'].includes(t.kat)?'Rechne bzw. leite die Lösung zuerst selbst vollständig und sorgfältig her (Einheiten, Zwischenschritte), bevor du bewertest. Bewerte erst danach.\n':''}Bewertungskriterien: ${t.kriterien}\n\nAntwort:\n"""${t.ans}"""\n\nBereits bekannte Fehlertypen (gleiche Bezeichnung wiederverwenden, wenn passend): ${known}\n\nFormat:\n{"punkte":ganze Zahl 0-10,"fazit":"ein Satz","gut":"was wirklich gut war","besser":"konkret, was fehlt oder falsch ist und wie es besser geht","profi":"was ein Profi zusätzlich gesehen oder gemacht hätte","fehler":["falsch → richtig"],"fehlertypen":["kurze, stabile Bezeichnung jedes Fehlers, der wiederkehren kann, z. B. 'Komma vor Nebensatz', 'Grenzfälle nicht geprüft', 'Bedürfnis des Gegenübers ignoriert', 'zu lang statt auf den Punkt'"],"muster":"eine starke Beispielantwort bzw. die Lösung mit Weg"}`;
   const g=await ai(sys,user);
   g.punkte=Math.max(0,Math.min(10,Math.round(+g.punkte||0)));
   const first=!t.grade;if(first)t.first=g.punkte;t.grade=g;
@@ -330,6 +404,10 @@ Antworte ausschließlich mit gültigem JSON auf Deutsch.`;
     if(t.abruf&&S.tech[t.abruf]){const x=S.tech[t.abruf];if(g.punkte>=7){x.box=Math.min(5,(x.box||1)+1);x.due=addDays(today(),[1,2,4,8,16,32][x.box])}else{x.box=1;x.due=addDays(today(),1);if(g.punkte<4)x.relearn=true}}
     if(t.tech&&S.tech[t.tech]){const x=S.tech[t.tech];if(g.punkte<5){x.relearn=true;x.due=today()}else if(g.punkte>=8){x.box=Math.max(x.box||1,4);x.due=addDays(today(),14)}}
   }
+  if(first&&t.blk&&t.kat!=='wort'&&!t.wdh){const k=t.kat,C=S.curr;
+    if(k==='mathe'||k==='physik'){if(g.punkte>=8){C.ok[k]=(C.ok[k]||0)+1;C.tries[k]=0;if(C.ok[k]>=2){C[k]=(t.idx??C[k])+1;C.ok[k]=0}}else if(g.punkte<5){C.tries[k]=(C.tries[k]||0)+1;C.last[k]=g.besser||''}}
+    else{if(g.punkte>=5||(C.tries[k]||0)>=1){C[k]=(t.idx??C[k])+1;C.tries[k]=0}else{C.tries[k]=(C.tries[k]||0)+1;C.last[k]=g.besser||''}}
+    const id=k+':'+(t.idx??0);if(!S.tech[id])S.tech[id]={titel:t.titel,kern:t.erklaerung,kontern:(t.schritte||[]).join(' → '),mod:'blk',d:today(),box:1,due:addDays(today(),1)}}
   if(first&&t.mini&&!day.tasks.some(x=>x.mini&&!x.grade)){S.planDirty=true}
   if(first&&!day.dossier&&day.tasks.length&&day.tasks.every(x=>x.grade))day.needDossier=true;
   save();maybeCycle();
@@ -573,27 +651,23 @@ function vLock(){
 }
 function vHeute(){
   const d=S.days[today()];
-  if(!d){
+  const ks=BLK.filter(k=>S.set.blk[k]!==false);const sun=new Date().getDay()===0;
+  const backup=(S.res.length>=10&&(!S.lastBackup||daysBetween(S.lastBackup,today())>=7))?`<div class="card"><b>Backup fällig.</b> <span class="mut">Deine Daten liegen nur auf diesem Handy.</span><div class="row"><button data-go="setup">Backup machen</button></div></div>`:'';
+  if(!d||(d.type!=='lern'&&d.type!=='test'&&!d.tasks.length)){
     head('Heute',new Date().toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long'}));
-    const N={10:4,20:6,30:8}[S.set.min];const sun=new Date().getDay()===0;
-    return `${cyc()}${miniCard()}${S.set.key?'':'<div class="card"><b>Noch kein API-Key.</b><p class="mut">Unter Einstellungen einen kostenlosen Groq-Key eintragen.</p></div>'}
-    ${S.paths.length?'':`<div class="card lesson"><div class="kat">Schritt 1</div><h2>Was ist dein Ziel?</h2><p>Sag der KI, was du können willst und wie gut. Sie baut daraus Lernpfade mit echtem Profiwissen.</p><div class="row"><button class="p" data-go="plan">Ziele festlegen</button></div></div>`}
-    ${S.plan?'':`<div class="card lesson"><div class="kat">Schritt 2</div><h2>Einstufungstest</h2><p>Einmal alle Bereiche, ca. 35–45 Minuten. Danach erstellt die KI deine Einschätzung und den Lernplan.</p><div class="row"><button class="p" data-go="plan">Zum Test</button></div></div>`}
-    <div class="card"><h2>${sun?'Wochenwiederholung':'Training für heute'}</h2><p class="mut">${N} Aufgaben, ca. ${S.set.min} Minuten. ${sun?'Sonntag: die Techniken der Woche in neuen Situationen.':'Die KI wählt die Lektion mit dem größten Nutzen für dich, trainiert gezielt deinen häufigsten Fehler und füllt mit den Bereichen auf, die gerade am meisten bringen.'}</p>
-    <div class="row">${btn('make','Training erstellen','p','make')}</div><div class="err" id="err"></div></div>`;
+    const C=S.curr;
+    return `${cyc()}${S.set.key?'':'<div class="card"><b>Noch kein API-Key.</b><p class="mut">Unter Einstellungen den Key eintragen.</p></div>'}
+    <div class="card lesson"><h2>${sun?'Wiederholung + neues Wort':'Dein Training für heute'}</h2><p class="mut">${ks.length} kurze Blöcke, zusammen ca. 10 Minuten. Jeder Block: kurz erklärt, dann eine Übung.${sun?' Sonntags wiederholst du in Mathe und Physik frühere Themen.':''}</p>
+    <ul>${ks.map(k=>`<li><b>${esc(BLKN[k])}</b> <span class="mut">(${{wort:'1',mathe:'3',physik:'3',argument:'1,5',deduktion:'1,5'}[k]} Min.)</span>${k==='mathe'?`: ${esc(MATHE[Math.min(C.mathe,MATHE.length-1)])}`:k==='physik'?`: ${esc(PHYSIK[Math.min(C.physik,PHYSIK.length-1)])}`:k==='argument'?`: ${esc(ARGL[C.argument%ARGL.length])}`:k==='deduktion'?`: ${esc(DEDL[C.deduktion%DEDL.length])}`:''}</li>`).join('')}</ul>
+    <div class="row">${btn('make','Training starten','p','make')}</div><div class="err" id="err"></div></div>${backup}`;
   }
-  const done=d.tasks.filter(t=>t.grade).length,tot=d.tasks.length;
+  const done=d.tasks.filter(t=>t.grade).length,tot=Math.max(d.tasks.length,d.want||0);
   const pts=d.tasks.reduce((a,t)=>a+(t.grade?.punkte||0),0);
-  head(d.type==='test'?'Einstufungstest':d.type==='review'?'Wochenwiederholung':'Heute',`${done} von ${tot} erledigt${done?` · ${pts} Punkte`:''}`,done/tot*100);
-  const L=d.lesson&&S.tech[d.lesson];
-  const lastTest=Object.entries(S.days).filter(([,x])=>x.type==='test').pop();
-  const remind=(S.plan&&lastTest&&daysBetween(lastTest[0],today())>=30?`<div class="card lesson"><h2>Zeit für den Monats-Test</h2><p class="mut">Gleiche Bereiche wie beim letzten Einstufungstest. So siehst du schwarz auf weiß, was du verbessert hast.</p><div class="row"><button class="p" data-go="plan">Zum Test</button></div></div>`:'')+
-    (S.res.length>=10&&(!S.lastBackup||daysBetween(S.lastBackup,today())>=7)?`<div class="card"><b>Backup fällig.</b> <span class="mut">Deine Daten liegen nur auf diesem Handy.</span><div class="row"><button data-go="setup">Backup machen</button></div></div>`:'');
-  const inc=d.type==='test'&&d.tasks.length<(d.want||0)?`<div class="card lesson"><h2>Test unvollständig</h2><p class="mut">${d.tasks.length} von ${d.want} Aufgaben sind da und gespeichert. Du kannst schon anfangen, der Rest wird nachgeladen.</p><div class="row">${btn('test','Restliche Aufgaben laden','p','make')}</div><div class="err" id="err"></div></div>`:'';
-  const testHead=d.type==='test'?`<div class="card lesson"><div class="kat">Einstufungstest</div><h2>${d.tasks.length} Aufgaben, eine pro Bereich</h2><p class="mut">Beantworte sie der Reihe nach. Ehrlich und ohne Denkanstoß, sonst stimmt die Einstufung nicht. Nach mindestens ${Math.ceil(d.tasks.length*.6)} abgegebenen unter Plan den Lernplan erstellen.</p></div>`:'';
-  return cyc()+testHead+inc+miniCard()+(d.type==='test'?'':remind+missionCard())+(d.type==='test'&&done>=Math.ceil(tot*.6)?`<div class="card lesson"><h2>Genug für die Einschätzung</h2><p class="mut">Im Plan die Einschätzung und den Lernplan erstellen.</p><div class="row"><button class="p" data-go="plan">Zum Plan</button></div></div>`:'')+
-   (L?lessonCard(L,true):'')+d.tasks.map((t,i)=>card(t,i)).join('')+
-   `<div class="card"><div class="row">${btn('remake','Neue Aufgaben für heute','','make')}</div><div class="err" id="err"></div></div>`;
+  head(d.type==='test'?'Einstufungstest':'Heute',`${done} von ${tot} erledigt${done?` · ${pts} Punkte`:''}`,tot?done/tot*100:0);
+  const inc=d.tasks.length<(d.want||0)?`<div class="card lesson"><h2>${d.tasks.length} von ${d.want} Blöcken geladen</h2><p class="mut">Alles Geladene ist gespeichert, du kannst schon anfangen.</p><div class="row">${btn(d.type==='test'?'test':'make','Rest laden','p','make')}</div><div class="err" id="err"></div></div>`:'';
+  const fin=d.type==='lern'&&done>=d.tasks.length&&d.tasks.length?`<div class="card lesson"><h2>Fertig für heute</h2><p class="mut">${pts} Punkte. Morgen geht es weiter. Wenn du noch Zeit hast: Sport-Abruf oder ein Thema im Coach vertiefen.</p></div>`:'';
+  return cyc()+inc+miniCard()+d.tasks.map((t,i)=>card(t,i)).join('')+fin+backup+
+   (d.type==='lern'?'':`<div class="card"><div class="row">${btn('remake','Heute neu mit den 5 Blöcken starten','','make')}</div><div class="err" id="err"></div></div>`);
 }
 const miniCard=()=>(S.mini?`<div class="card lesson"><div class="kat">Neues Ziel</div><h2>Kurzer Zusatz-Test: ${esc(S.mini.titel)}</h2><p class="mut">${S.mini.kats.length} Aufgaben, ca. ${S.mini.kats.length*3} Minuten. Dafür fehlen noch Daten. Danach wird dein Lernplan automatisch erweitert, kein neuer Einstufungstest nötig.</p><div class="row">${btn('mini','Zusatz-Test starten','p','mini')}</div><div class="err" id="minierr"></div></div>`:'')+(S.planNote?`<div class="tip" id="pnote">${esc(S.planNote)}</div>`:'<div id="pnote"></div>');
 function missionCard(){
@@ -612,7 +686,36 @@ function lessonCard(L,open){
   <h3>Kontern / Anwenden</h3><div class="txt">${esc(L.kontern)}</div>
   <h3>Was die meisten nicht wissen</h3><div class="txt">${esc(L.profi)}</div>${L.quelle?`<h3>Quelle & Evidenz</h3><div class="txt">${esc(L.quelle)}${L.evidenz?'\nBeleglage: '+esc(L.evidenz):''}</div>`:''}</details></div>`;
 }
+function blockCard(t,i){
+  const g=t.grade,b=busy['g'+i],bk=busy['re'+i]||busy['sk'+i];
+  const col=g?(g.punkte>=8?'var(--ok)':g.punkte>=5?'var(--mid)':'var(--bad)'):'';
+  const k=t.kat,C=S.curr;
+  const prog=k==='mathe'?`${t.idx<MATHE_ABI.length?'Abi':'Uni'} · Thema ${(t.idx??0)+1}/${t.idx<MATHE_ABI.length?MATHE_ABI.length:MATHE.length}`:k==='physik'?`${t.idx<PHYS_SCHULE.length?'Schule':'Vertiefung'} · Thema ${(t.idx??0)+1}/${t.idx<PHYS_SCHULE.length?PHYS_SCHULE.length:PHYSIK.length}`:'';
+  return `<div class="card ${g?'done':''}" id="c${i}">
+  <div class="kat">${esc(BLKN[k]||CATS[k]?.n)} · ca. ${{wort:'1',mathe:'3',physik:'3',argument:'1,5',deduktion:'1,5'}[k]||'2'} Min.${prog?' · '+prog:''}${t.wdh?' · Wiederholung':''}${(k==='mathe'||k==='physik')&&C.ok[k]&&!t.wdh?' · 1 von 2 geschafft':''}</div>
+  <h2>${esc(t.titel)}</h2>
+  <div class="txt">${esc(t.erklaerung)}</div>
+  ${t.svg?`<div style="margin:10px 0">${t.svg}</div>`:''}
+  ${t.schritte?.length?`<h3>${k==='wort'?'So benutzt du es':'So gehst du vor'}</h3><ol style="margin:4px 0;padding-left:22px">${t.schritte.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`:''}
+  ${t.beispiel?`<h3>Beispiel</h3><div class="txt">${esc(t.beispiel)}</div>`:''}
+  ${t.wissen?`<div class="tip"><b>Wissen:</b> ${esc(t.wissen)}</div>`:''}
+  ${!g&&k!=='wort'?`<div class="row">${btn('reex','Anders erklären','','re'+i,`data-i="${i}"`)}${(k==='mathe'||k==='physik')&&!t.wdh?btn('skip','Kann ich schon','','sk'+i,`data-i="${i}"`):''}</div>`:''}
+  <h3>Deine Übung</h3><div class="txt"><b>${esc(t.aufgabe)}</b></div>
+  ${t.showTip?`<div class="tip"><b>Denkanstoß:</b> ${esc(t.tipp)}</div>`:''}
+  <textarea id="a${i}" data-i="${i}" style="min-height:100px;margin-top:8px" placeholder="Deine Antwort, gern mit Rechenweg …">${esc(t.ans)}</textarea>
+  <div class="row">${t.showTip||g?'':`<button data-a="tip" data-i="${i}">Denkanstoß</button>`}<button data-a="ask" data-i="${i}">Coach fragen</button>
+  <button class="p" data-a="grade" data-i="${i}" ${b||bk?'disabled':''}>${b?'<span class="spin"></span>KI prüft':g?'Nochmal prüfen':'Abgeben'}</button></div>
+  <div class="err" id="e${i}"></div>
+  ${g?`<div class="fb"><div class="score"><b style="color:${col}">${g.punkte}/10</b><span>${esc(g.fazit)}</span></div>
+  ${g.besser?`<h3>Besser machen</h3><div class="txt">${esc(g.besser)}</div>`:''}
+  ${g.fehler?.length?`<h3>Sprache</h3>${li(g.fehler)}`:''}
+  <details><summary>Lösung</summary><div class="txt">${esc(g.muster)}</div></details>
+  ${t.first!=null&&t.first!==g.punkte?`<p class="okm">Erster Versuch ${t.first}/10 → jetzt ${g.punkte}/10</p>`:''}
+  <p class="mut">${(k==='mathe'||k==='physik')&&!t.wdh?(t.first>=8?'Gut gelöst. Nach dem zweiten guten Ergebnis geht es zum nächsten Thema.':t.first<5?'Morgen wird das Thema anders erklärt.':'Morgen kommt das Thema nochmal mit neuer Aufgabe.'):''}</p></div>`:''}
+  </div>`;
+}
 function card(t,i){
+  if(t.blk)return blockCard(t,i);
   const g=t.grade,b=busy['g'+i];
   const col=g?(g.punkte>=8?'var(--ok)':g.punkte>=5?'var(--mid)':'var(--bad)'):'';
   return `<div class="card ${g?'done':''}" id="c${i}">
@@ -641,8 +744,19 @@ function card(t,i){
   <p class="mut">${g.punkte<5?(t.kat==='technik'?'Unter 5 Punkten: Die Technik wird bald neu und anders erklärt. ':'Unter 5 Punkten: kommt als ähnliche Aufgabe wieder. '):''}Nur der erste Versuch zählt.</p></div>`:''}
   </div>`;
 }
+function lehrplanCard(){
+  const C=S.curr;const opt=(arr,cut,a,b,cur)=>arr.map((x,j)=>`<option value="${j}" ${j===cur?'selected':''}>${j<cut?a:b} ${j+1}: ${esc(x)}</option>`).join('');
+  const row=(n,i,len)=>`<div class="bar"><span>${n}</span><div><i style="width:${Math.min(100,i/len*100)}%"></i></div><span>${Math.min(i,len)}/${len}</span></div>`;
+  return `<div class="card lesson"><h2>Dein Lehrplan</h2><p class="mut">Jeden Tag ein Block pro Fach. In Mathe und Physik geht es zum nächsten Thema, wenn du das aktuelle zweimal mit mindestens 8 Punkten gelöst hast.</p>
+  ${row('Mathe Abi',Math.min(C.mathe,MATHE_ABI.length),MATHE_ABI.length)}${row('Mathe Uni',Math.max(0,C.mathe-MATHE_ABI.length),MATHE_UNI.length)}
+  ${row('Physik Schule',Math.min(C.physik,PHYS_SCHULE.length),PHYS_SCHULE.length)}${row('Physik Vertiefung',Math.max(0,C.physik-PHYS_SCHULE.length),PHYS_VERT.length)}
+  ${row('Argumentieren',C.argument,ARGL.length)}${row('Deduktion',C.deduktion,DEDL.length)}
+  <label for="selm">Mathe: aktuelles Thema (zum Springen ändern)</label><select id="selm">${opt(MATHE,MATHE_ABI.length,'Abi','Uni',C.mathe)}</select>
+  <label for="selp">Physik: aktuelles Thema</label><select id="selp">${opt(PHYSIK,PHYS_SCHULE.length,'Schule','Vertiefung',C.physik)}</select>
+  <p class="mut">Wenn du ein Thema sicher kannst, spring weiter. Gilt ab dem nächsten Trainingstag.</p></div>`;
+}
 function vPlan(){
-  head('Lernplan',S.plan?'Stand '+S.plan.d:'Einstufung und Ziele');
+  head('Lehrplan','Mathe, Physik, Argumentieren, Deduktion');
   const P=S.plan,testDay=Object.entries(S.days).filter(([,d])=>d.type==='test').pop();
   const tdone=testDay?testDay[1].tasks.filter(t=>t.grade).length:0,ttot=testDay?testDay[1].tasks.length:0;
   const learned=Object.keys(S.tech).filter(k=>!k.startsWith('frei:')).length,total=Object.values(MOD).reduce((a,m)=>a+m.l.length,0);
@@ -669,7 +783,7 @@ function vPlan(){
   }
   h+=`<div class="card"><h2>Techniken</h2><p class="mut">${learned} von ${total} aus der Grundliste gelernt. Die Liste ist nur ein Startpunkt: Die KI wählt jeden Tag das Wichtigste und ergänzt eigene Themen.</p>
   ${Object.entries(MOD).map(([k,m])=>{const ls=m.l.map((n,i)=>S.tech[k+':'+i]).filter(Boolean);return `<div class="bar"><span>${esc(m.n.split(':')[0])}</span><div><i style="width:${ls.length/m.l.length*100}%"></i></div><span>${ls.length}/${m.l.length}</span></div>${ls.map(L=>`<details><summary>${esc(L.titel)}${L.relearn?' · wird neu erklärt':''}</summary>${lessonCard(L,true)}</details>`).join('')}`}).join('')}${(()=>{const fr=Object.entries(S.tech).filter(([id])=>id.startsWith('frei:')).map(([,x])=>x);return fr.length?`<h3>Von der KI ergänzt (${fr.length})</h3>`+fr.map(L=>`<details><summary>${esc(L.titel)}${L.relearn?' · wird neu erklärt':''}</summary>${lessonCard(L,true)}</details>`).join(''):''})()}</div>`;
-  return h;
+  return lehrplanCard()+`<details class="card"><summary>Ziele, Lernpfade, Einstufungstest (optional)</summary>${h}</details>`;
 }
 const msgs=a=>a.filter(m=>!m.hide).map(m=>`<div class="msg ${m.role==='user'?'u':'a'}">${esc(m.content)}</div>`).join('');
 function inputBox(ph,extra){return `<div class="card" style="margin-top:12px"><textarea id="cin" style="min-height:90px" placeholder="${ph}">${esc(S.draft||'')}</textarea><div class="row">${btn('send','Senden','p','coach')}${extra}</div><div class="err" id="err"></div></div>`}
@@ -735,9 +849,9 @@ function vSport(){
   const left=Math.max(0,Math.ceil((sp.end-Date.now())/1000));
   if(!left||sp.i>=sp.q.length)return `<div class="card"><h2>Fertig</h2><p>${sp.ok} von ${sp.n} gewusst.</p><div class="row"><button class="p" data-a="spreset">Zurück</button></div></div>`;
   const c=sp.q[sp.i];
-  const lab={w:'Wort: Bedeutung + Satz laut sagen',t:'Technik: erklären + Konter sagen',m:'Kopfrechnen'}[c.type];
+  const lab=c.type==='t'&&c.x.mod==='blk'?'Thema: erklären + Vorgehen laut sagen':{w:'Wort: Bedeutung + Satz laut sagen',t:'Technik: erklären + Konter sagen',m:'Kopfrechnen'}[c.type];
   const front=c.type==='w'?c.w.w:c.type==='t'?c.x.titel:c.q;
-  const back=c.type==='w'?c.w.m:c.type==='t'?c.x.kern+'\n\nKonter: '+c.x.kontern:'= '+c.a;
+  const back=c.type==='w'?c.w.m:c.type==='t'?c.x.kern+'\n\n'+(c.x.mod==='blk'?'Vorgehen: ':'Konter: ')+c.x.kontern:'= '+c.a;
   return `<div class="card"><div class="timer" id="tm">${Math.floor(left/60)}:${String(left%60).padStart(2,'0')}</div>
   <div class="kat">${lab}</div><div class="big">${esc(front)}</div>
   ${sp.show?`<div class="tip txt" style="font-size:17px">${esc(back)}</div><div class="row"><button data-a="spno">Nicht gewusst</button><button class="p" data-a="spyes">Gewusst</button></div>`
@@ -767,7 +881,7 @@ function vStand(){
   if(!days.has(d))d=addDays(d,-1);
   while(days.has(d)){streak++;d=addDays(d,-1)}
   const avg=a=>a.length?a.reduce((x,y)=>x+y.score,0)/a.length:0;
-  const bars=[...DAILY,'technik','abruf','mission','rolle','debatte'].map(k=>{const r=S.res.filter(x=>x.cat===k).slice(-10),a=avg(r);
+  const bars=[...BLK,...[...DAILY,'technik','abruf','mission','rolle','debatte'].filter(k=>!BLK.includes(k)&&S.res.some(x=>x.cat===k))].map(k=>{const r=S.res.filter(x=>x.cat===k).slice(-10),a=avg(r);
     return `<div class="bar"><span>${esc(CATS[k].n)}</span><div><i style="width:${a*10}%"></i></div><span>${r.length?a.toFixed(1):'–'}</span></div>`}).join('');
   const A=S.ana;
   const wk=[];for(let k=11;k>=0;k--){const from=addDays(today(),-7*k-6),to=addDays(today(),-7*k);const r=S.res.filter(x=>x.d>=from&&x.d<=to&&!x.test);wk.push(r.length?avg(r):null)}
@@ -812,13 +926,11 @@ function vSetup(){
   ${K?`<p class="okm">App-Sperre ist aktiv.</p><div class="row"><button class="p" data-a="locknow">Jetzt sperren</button><button data-a="lockoff">Sperre entfernen</button></div>`
   :`<label for="pw1">Passwort für die App-Sperre (mind. 8 Zeichen)</label><input id="pw1" type="password" autocomplete="new-password"><label for="pw2">Wiederholen</label><input id="pw2" type="password" autocomplete="new-password">
   <p class="mut">Passwort vergessen heißt: Daten weg, außer du hast ein Backup.</p><div class="row"><button class="p" data-a="lockon">App-Sperre aktivieren</button></div>`}<div class="err" id="lerr"></div></div>
-  <div class="card"><h2>Umfang</h2>
-  <label for="min">Zeit pro Tag</label><select id="min"><option value="10">10 Minuten (4 Aufgaben)</option><option value="20">20 Minuten (6 Aufgaben)</option><option value="30">30 Minuten (8 Aufgaben)</option></select>
-  <label for="words">Neue Wörter pro Tag</label><select id="words"><option value="1">1</option><option value="2">2</option></select>
+  <div class="card"><h2>Über dich</h2>
   <label for="lang">Fremdsprache</label><input id="lang" value="${esc(s.lang)}">
   <label for="name">Vorname</label><input id="name" value="${esc(s.name)}">
   <label for="about">Über mich</label><textarea id="about" style="min-height:80px">${esc(s.about)}</textarea></div>
-  <div class="card"><h2>Bereiche</h2>${DAILY.map(k=>`<label class="chk"><input type="checkbox" data-cat="${k}" ${s.cats[k]?'checked':''}>${esc(CATS[k].n)}</label>`).join('')}</div>
+  <div class="card"><h2>Tägliche Blöcke</h2>${BLK.map(k=>`<label class="chk"><input type="checkbox" data-blk="${k}" ${s.blk[k]!==false?'checked':''}>${esc(BLKN[k])}</label>`).join('')}</div>
   <div class="card"><h2>Sicherung</h2><p class="mut">Das Backup ist unverschlüsselt und ohne API-Key. Sicher aufbewahren.</p>
   <div class="row"><button data-a="exp">Backup kopieren</button><button data-a="dl">Als Datei</button></div>
   <label for="imp">Backup einfügen</label><textarea id="imp" style="min-height:70px"></textarea>
@@ -830,7 +942,7 @@ function render(){
   const V={lock:vLock,heute:vHeute,plan:vPlan,coach:vCoach,sport:vSport,stand:vStand,setup:vSetup}[locked?'lock':view];
   $('v').innerHTML=(locked?'':storeWarn())+V();
   document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===view));
-  if(view==='setup'&&!locked){$('prov').value=S.set.prov;$('min').value=S.set.min;$('words').value=S.set.words}
+  if(view==='setup'&&!locked){$('prov').value=S.set.prov}
 }
 const showErr=(id,e)=>{const el=$(id);if(el)el.textContent=e.message||String(e)};
 const go=v=>{if(locked)return;view=v;render();scrollTo(0,0)};
@@ -855,6 +967,8 @@ $('v').addEventListener('change',e=>{
   if(t.dataset.sp!=null){S.days[today()].tasks[+t.dataset.sp].spoken=t.checked;save()}
   if(t.id==='prov'){S.set.prov=t.value;if(PRESETS[t.value].base){S.set.base=PRESETS[t.value].base;S.set.model=PRESETS[t.value].model}save();render()}
   if(t.id==='min'||t.id==='words'){S.set[t.id]=+t.value;save()}
+  if(t.id==='selm'||t.id==='selp'){const k=t.id==='selm'?'mathe':'physik';S.curr[k]=+t.value;S.curr.ok[k]=0;S.curr.tries[k]=0;save();render()}
+  if(t.dataset.blk){S.set.blk[t.dataset.blk]=t.checked;save()}
 });
 $('v').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='pw')$('v').querySelector('[data-a=unlock]')?.click()});
 $('v').addEventListener('click',async e=>{
@@ -862,7 +976,7 @@ $('v').addEventListener('click',async e=>{
   const a=b.dataset.a,i=+b.dataset.i;
   if(a==='unlock'){try{b.disabled=true;await unlock($('pw').value);view='heute';render();maybeCycle()}catch(err){b.disabled=false;showErr('err',err)}return}
   if(locked)return;
-  if(a==='make'||a==='remake'){if(a==='remake'&&!confirm('Heutige Aufgaben ersetzen? Gezählte Ergebnisse bleiben.'))return;await run('make',()=>makeDay('normal'))}
+  if(a==='make'||a==='remake'){if(a==='remake'){if(!confirm('Heute mit den 5 Blöcken neu starten? Gezählte Ergebnisse bleiben.'))return;delete S.days[today()]}await run('make',()=>makeDay('normal'))}
   if(a==='test'){const D0=S.days[today()];if(D0&&D0.type!=='test'&&!confirm('Heutiges Training durch den Einstufungstest ersetzen?'))return;if(D0&&D0.type==='test'&&D0.tasks.length>=(D0.want||0)&&!confirm('Einen komplett neuen Test starten? Der heutige wird ersetzt.'))return;if(D0&&D0.type==='test'&&D0.tasks.length>=(D0.want||0))delete S.days[today()];if(await run('make',()=>makeDay('test')))go('heute')}
   if(a==='plan')await run('plan',makePlan);
   if(a==='path'){const f={ziel:$('pz').value.trim(),vorbild:$('pv').value.trim(),wofuer:$('pw2x').value.trim(),niveau:$('pn').value.trim()};if(!f.ziel)return showErr('patherr',new Error('Ziel eingeben.'));await run('path',()=>addGoal(f),'patherr')}
@@ -871,6 +985,8 @@ $('v').addEventListener('click',async e=>{
   if(a==='gqdel'){S.goalQ.splice(+b.dataset.j,1);save();render()}
   if(a==='pathdel'){if(!confirm('Lernpfad entfernen? Gelernte Lektionen bleiben.'))return;S.paths.splice(+b.dataset.j,1);save();render()}
   if(a==='prof')await run('prof',updateProfile,'perr');
+  if(a==='reex'){await run('re'+i,()=>reexplain(i),'e'+i);$('c'+i)?.scrollIntoView({block:'start'})}
+  if(a==='skip'){if(!confirm('Thema überspringen? Es geht direkt mit dem nächsten Thema weiter.'))return;await run('sk'+i,()=>skipTopic(i),'e'+i);$('c'+i)?.scrollIntoView({block:'start'})}
   if(a==='tip'){S.days[today()].tasks[i].showTip=true;save();render();$('c'+i)?.scrollIntoView({block:'nearest'})}
   if(a==='ask'){const t=S.days[today()].tasks[i];S.ctx={titel:t.wort||t.titel,aufgabe:t.aufgabe+(t.grade?`\n(Bereits abgegeben, Bewertung ${t.grade.punkte}/10: ${t.grade.besser})`:'')};coachMode='frage';save();go('coach');$('cin')?.focus()}
   if(a==='grade'){
