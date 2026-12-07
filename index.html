@@ -12,10 +12,12 @@
 <link rel="icon" href="icon-192.png">
 <title>Denktraining</title>
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f4f5f7,#0f1318);--card:light-dark(#fff,#181e26);--ink:light-dark(#121820,#e8ecf1);--mut:light-dark(#5d6775,#95a0ae);--line:light-dark(#dde1e7,#28313c);--acc:#1f4fa8;--acc2:light-dark(#1f4fa8,#6f9cf0);--soft:light-dark(#eef3fc,#1a2536);--ok:#1d8a52;--mid:#c28a10;--bad:#c23b2b}
+:root{color-scheme:light dark;--bg:light-dark(#f6f3ea,#17201c);--card:light-dark(#fffdf7,#1f2a25);--ink:light-dark(#1c2340,#eef3ec);--mut:light-dark(#66697a,#a9b8ad);--line:light-dark(#e3ddcc,#33433b);--grid:light-dark(rgba(60,90,160,.07),rgba(240,250,240,.05));--acc:light-dark(#26357a,#2f6b55);--acc2:light-dark(#26357a,#9fd8b8);--soft:light-dark(#eef1fb,#25332d);--ok:#1f8a55;--mid:#c58a12;--bad:#c63c2e;--hl:light-dark(#fff2a8,#4b5a2a);
+--c-wort:#7a4fd0;--c-wissen:#c07a10;--c-mathe:#2f5bd8;--c-mueb:#2f5bd8;--c-physik:#0d8f86;--c-pueb:#0d8f86;--c-argument:#cf3b52;--c-deduktion:#2d6b3f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
-header{background:var(--acc);color:#fff;padding:calc(16px + env(safe-area-inset-top)) 18px 18px}
+body{margin:0;background:var(--bg) repeating-linear-gradient(0deg,var(--grid) 0 1px,transparent 1px 22px),var(--bg);background:repeating-linear-gradient(0deg,var(--grid) 0 1px,transparent 1px 22px),repeating-linear-gradient(90deg,var(--grid) 0 1px,transparent 1px 22px),var(--bg);color:var(--ink);font:16.5px/1.6 ui-rounded,"SF Pro Rounded",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+header{background:var(--acc);color:#fff;padding:calc(16px + env(safe-area-inset-top)) 18px 20px;border-bottom:4px solid light-dark(#d84a4a,#e9e2c6)}
 .hrow{display:flex;justify-content:space-between;align-items:center;gap:10px;max-width:720px;margin:0 auto}
 header h1{margin:0;font-size:30px;line-height:1.05;font-weight:800;letter-spacing:-.01em}
 header p{margin:4px auto 0;opacity:.85;font-size:14px;max-width:720px}
@@ -23,8 +25,17 @@ header .gear{background:transparent;color:#fff;border-color:rgba(255,255,255,.4)
 .prog{height:8px;background:rgba(255,255,255,.25);border-radius:4px;overflow:hidden;margin:10px auto 0;max-width:720px}
 .prog i{display:block;height:100%;background:#fff}
 main{max-width:720px;margin:0 auto;padding:16px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:16px;box-shadow:0 1px 0 var(--line),0 6px 18px -12px rgba(30,40,80,.35)}
+.blk{--c:var(--acc2);border-top:5px solid var(--c)}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;color:#fff;background:var(--c,var(--acc));padding:3px 10px;border-radius:999px}
+.chip+.kat2{margin-left:6px}.kat2{font-size:12.5px;color:var(--mut);font-weight:600}
+.steps{counter-reset:st;list-style:none;padding:0;margin:6px 0}.steps li{counter-increment:st;position:relative;padding:4px 0 4px 34px}.steps li::before{content:counter(st);position:absolute;left:0;top:4px;width:24px;height:24px;border-radius:50%;background:var(--c,var(--acc));color:#fff;font-size:13px;font-weight:700;display:grid;place-items:center}
+.ex{background:var(--soft);border-radius:12px;padding:10px 12px;margin-top:6px}
+.hint{background:var(--hl);border-radius:10px;padding:8px 12px;margin-top:8px}
+.task{font-weight:600;white-space:pre-wrap;border-left:3px solid var(--c,var(--acc));padding-left:12px}
+.svgbox{background:light-dark(#fff,#22302a);border:1px solid var(--line);border-radius:12px;padding:6px;margin:10px 0}
 .lesson{border-color:var(--acc2);border-width:2px}
+h1,h2{font-family:ui-rounded,"SF Pro Rounded",system-ui,sans-serif}
 .kat{font-size:13px;color:var(--acc2);font-weight:700}
 h2{font-size:20px;margin:2px 0 8px;line-height:1.2}
 h3{font-size:16px;margin:14px 0 4px}
@@ -75,6 +86,7 @@ label{display:block;font-weight:600;font-size:14px;margin:12px 0 4px}
 @keyframes r{to{transform:rotate(1turn)}}
 @media(prefers-reduced-motion:reduce){.spin{animation:none}}
 @media(max-width:420px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.b-wort{--c:var(--c-wort)}.b-wissen{--c:var(--c-wissen)}.b-mathe,.b-mueb{--c:var(--c-mathe)}.b-physik,.b-pueb{--c:var(--c-physik)}.b-argument{--c:var(--c-argument)}.b-deduktion{--c:var(--c-deduktion)}
 body.locked nav,body.locked .gear{display:none}
 </style>
 </head>
@@ -107,10 +119,11 @@ praxis:{n:'Praxis & Test',w:.8,d:'Aufgabe wie aus Einstellungstests, aber mit ec
 fremd:{n:'Fremdsprache',w:.8,d:'Kurze Aufgabe in der Fremdsprache: realistische Nachricht beantworten, Situation beschreiben oder etwas idiomatisch übersetzen. Aufgabe in der Fremdsprache stellen.'},
 technik:{n:'Technik anwenden',x:1},debatte:{n:'Debatte',x:1},abruf:{n:'Abruf aus dem Gedächtnis',x:1},rolle:{n:'Rollenspiel',x:1},mission:{n:'Praxis-Mission',x:1}
 };
-Object.assign(CATS,{mathe:{n:'Mathe',x:1},physik:{n:'Physik',x:1},deduktion:{n:'Deduktion & Wissen',x:1}});
+Object.assign(CATS,{mathe:{n:'Mathe',x:1},physik:{n:'Physik',x:1},deduktion:{n:'Deduktion',x:1},awissen:{n:'Allgemeinwissen',x:1},mueb:{n:'Mathe-Übung',x:1},pueb:{n:'Physik-Übung',x:1}});
 const DAILY=Object.keys(CATS).filter(k=>!CATS[k].x);
-const BLK=['wort','mathe','physik','argument','deduktion'];
-const BLKN={wort:'Neues Wort',mathe:'Mathe',physik:'Physik',argument:'Argumentieren',deduktion:'Deduktion & Wissen'};
+const BLK=['wort','awissen','mathe','mueb','physik','pueb','argument','deduktion'];
+const BLKN={wort:'Neues Wort',awissen:'Allgemeinwissen',mathe:'Mathe',mueb:'Mathe-Übung',physik:'Physik',pueb:'Physik-Übung',argument:'Argumentieren',deduktion:'Deduktion'};
+const BMIN={wort:'1',awissen:'1',mathe:'3',mueb:'10',physik:'3',pueb:'10',argument:'1,5',deduktion:'1,5'};
 const MATHE_ABI=['Termumformungen, Klammern und Bruchterme','Lineare Gleichungen und Gleichungssysteme','Potenzen, Wurzeln und Potenzgesetze','Lineare Funktionen: Steigung und Achsenabschnitt','Quadratische Funktionen und pq-Formel','Polynomfunktionen: Nullstellen und Symmetrie','Exponentialfunktionen und Wachstum','Logarithmus und Exponentialgleichungen','Trigonometrie: sin, cos, tan am Einheitskreis','Funktionen verschieben, strecken, spiegeln','Änderungsrate und Ableitungsbegriff','Ableitungsregeln: Potenz-, Summen-, Faktorregel','Produkt- und Kettenregel','Ableitung von e-Funktion, ln, sin und cos','Monotonie, Extrempunkte und Wendepunkte','Kurvendiskussion komplett','Extremwertprobleme (Optimierung)','Funktionsscharen und Steckbriefaufgaben','Stammfunktionen und unbestimmtes Integral','Bestimmtes Integral und Hauptsatz','Flächen unter und zwischen Graphen','Integral in Anwendungen (Bestand aus Änderungsrate)','Vektoren: Darstellung, Betrag, Rechenregeln','Linearkombination, Kollinearität (u⃗1 = t·u⃗2) und lineare Abhängigkeit','Geraden in Parameterform','Lagebeziehungen von Geraden: parallel, identisch, schneidend, windschief','Ebenen: Parameter-, Normalen- und Koordinatenform','Skalarprodukt, Orthogonalität und Winkel','Lagebeziehungen Gerade–Ebene und Ebene–Ebene','Abstände: Punkt–Ebene, Punkt–Gerade, windschiefe Geraden','Lineare Gleichungssysteme mit dem Gauß-Verfahren','Matrizen und Übergangsprozesse','Wahrscheinlichkeit: Grundbegriffe und Baumdiagramme','Bedingte Wahrscheinlichkeit und Vierfeldertafel','Zufallsgröße, Erwartungswert und Standardabweichung','Binomialverteilung','Hypothesentest','Normalverteilung'];
 const MATHE_UNI=['Beweistechniken: direkt, Widerspruch, Induktion','Mengen, Abbildungen, injektiv und surjektiv','Folgen und Grenzwerte (ε-Definition)','Reihen und Konvergenzkriterien','Stetigkeit','Differenzierbarkeit und Mittelwertsatz','Taylorreihen und Näherungen','Integration: Substitution und partielle Integration','Uneigentliche Integrale','Komplexe Zahlen','Vektorräume, Basis und Dimension','Lineare Abbildungen und Matrizen','Determinanten','Eigenwerte und Eigenvektoren','Gewöhnliche Differentialgleichungen 1. Ordnung','Lineare DGL 2. Ordnung (Schwingungen)','Funktionen mehrerer Variablen und partielle Ableitungen','Gradient, Extrema mit Nebenbedingungen (Lagrange)','Mehrfachintegrale','Fourier-Reihen','Laplace-Transformation','Numerische Verfahren: Newton, Euler'];
 const MATHE=[...MATHE_ABI,...MATHE_UNI];
@@ -146,7 +159,7 @@ const enc=new TextEncoder(),dec=new TextDecoder();
 const b64=buf=>{const u=new Uint8Array(buf);let s='';for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode.apply(null,u.subarray(i,i+32768));return btoa(s)};
 const unb64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 async function derive(pass,salt){const base=await crypto.subtle.importKey('raw',enc.encode(pass),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:310000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
-function merge(L){const s=Object.assign(structuredClone(DEF),L||{});s.curr=Object.assign(structuredClone(DEF.curr),L?.curr||{});s.set=Object.assign(structuredClone(DEF.set),L?.set);s.set.cats=Object.assign(structuredClone(DEF.set.cats),L?.set?.cats);if(!PRESETS[s.set.prov])s.set.prov='eigen';s.set.blk=Object.assign({wort:true,mathe:true,physik:true,argument:true,deduktion:true},s.set.blk||{});
+function merge(L){const s=Object.assign(structuredClone(DEF),L||{});s.curr=Object.assign(structuredClone(DEF.curr),L?.curr||{});s.set=Object.assign(structuredClone(DEF.set),L?.set);s.set.cats=Object.assign(structuredClone(DEF.set.cats),L?.set?.cats);if(!PRESETS[s.set.prov])s.set.prov='eigen';s.set.blk=Object.assign({wort:true,awissen:true,mathe:true,mueb:true,physik:true,pueb:true,argument:true,deduktion:true},s.set.blk||{});
   const bad=(s.paths||[]).filter(p=>!p.titel||!Array.isArray(p.bausteine)||p.bausteine.length<3);
   if(bad.length){s.goalQ=s.goalQ||[];bad.forEach(p=>{if(p.ziel&&!s.goalQ.some(g=>g.ziel===p.ziel))s.goalQ.push({ziel:p.ziel,vorbild:p.vorbild||'',wofuer:'',niveau:''})});s.paths=s.paths.filter(p=>!bad.includes(p))}
   return s}
@@ -191,7 +204,7 @@ const prof=()=>`Nutzer: ${S.set.name}, ${S.set.about}\nZiele: ${S.goals}${pathCt
 /* ================= KI ================= */
 function fixJ(t){let o='',q=false,e=false;for(const ch of t){if(q){if(e){e=false;o+=ch;continue}if(ch==='\\'){e=true;o+=ch;continue}if(ch==='"'){q=false;o+=ch;continue}if(ch==='\n'){o+='\\n';continue}if(ch==='\r')continue;if(ch==='\t'){o+='\\t';continue}o+=ch}else{if(ch==='"')q=true;o+=ch}}return o.replace(/,\s*([}\]])/g,'$1')}
 function parseJ(c){c=String(c).replace(/<think>[\s\S]*?<\/think>/g,'').replace(/```(json)?/g,'');const ia=c.indexOf('['),io=c.indexOf('{');const arr=ia>=0&&(io<0||ia<io);const a=arr?ia:io,b=arr?c.lastIndexOf(']'):c.lastIndexOf('}');if(a<0||b<a)throw new Error('BADJSON');const t=c.slice(a,b+1);try{return JSON.parse(t)}catch(e){try{return JSON.parse(fixJ(t))}catch(e2){throw new Error('BADJSON')}}}
-const VER='27';
+const VER='28';
 const GMODELS=['gemini-flash-lite-latest','gemini-3.1-flash-lite','gemini-3.5-flash-lite','gemini-2.5-flash-lite','gemini-flash-latest'];
 let lastCall=0;
 const waitVisible=()=>document.hidden?new Promise(r=>{const f=()=>{if(!document.hidden){document.removeEventListener('visibilitychange',f);r()}};document.addEventListener('visibilitychange',f)}):Promise.resolve();
@@ -295,7 +308,7 @@ function svgClean(src){
 const blkSys=()=>`Du bist ein exzellenter Privatlehrer. ${prof()}
 Stil: klar, konkret, gründlich genug, dass er es wirklich versteht, aber ohne Füllwörter. Erst verständlich erklären, IMMER mit konkretem Beispiel, wenn irgend möglich mit Skizze (er lernt besser mit Bildern), dann üben. Keine Floskeln. Formeln als Klartext mit Unicode (x², √, ·, ≤, →, Vektoren als u⃗), KEIN LaTeX. Antworte ausschließlich mit gültigem JSON auf Deutsch.`;
 const fmt=(w,z)=>BLKFMT.replace('WORTZAHL',`max. ${w} Wörter`).replace('ZEIT',z);
-const BLKFMT=`{"titel":"...","erklaerung":"WORTZAHL","beispiel":"immer ein konkretes Beispiel, bei Mathe/Physik vollständig durchgerechnet","schritte":["Vorgehen bzw. Ursache-Wirkungs-Kette in 3-7 Schritten"],"svg":"wenn irgend möglich eine Skizze: einfaches <svg viewBox='0 0 320 220' xmlns='http://www.w3.org/2000/svg'> mit line, rect, path, circle, polygon und text-Beschriftungen (gut lesbar, font-size 12-14), sonst leerer String","aufgabe":"EINE Übung, in ZEIT lösbar, ohne Lösung","tipp":"Denkanstoß ohne Lösung","kriterien":"woran eine sehr gute Antwort erkennbar ist, inkl. vollständiger richtiger Lösung"}`;
+const BLKFMT=`{"titel":"...","erklaerung":"WORTZAHL","beispiel":"immer ein konkretes Beispiel, bei Mathe/Physik vollständig durchgerechnet","schritte":["Vorgehen bzw. Ursache-Wirkungs-Kette in 3-7 Schritten"],"svg":"wenn irgend möglich eine Skizze: einfaches <svg viewBox='0 0 320 220' xmlns='http://www.w3.org/2000/svg'> mit line, rect, path, circle, polygon und text-Beschriftungen (gut lesbar, font-size 12-14; im SVG-Text keine Kombinationszeichen wie u⃗, sondern z. B. \"u1\" oder \"Vektor u\"), sonst leerer String","aufgabe":"EINE Übung, in ZEIT lösbar, ohne Lösung","tipp":"Denkanstoß ohne Lösung","kriterien":"woran eine sehr gute Antwort erkennbar ist, inkl. vollständiger richtiger Lösung"}`;
 async function genBlock(k,wdh){
   const C=S.curr,tr=C.tries[k]||0,okc=C.ok[k]||0,last=C.last[k]||'';
   let user,thema='',idx=C[k]??0;
@@ -313,16 +326,31 @@ Zeit für diesen Block: ca. 3 Minuten. Erkläre gründlich: was es ist, warum es
     thema=PHYSIK[Math.min(idx,PHYSIK.length-1)];
     user=`${wdh?'WIEDERHOLUNG eines früheren Themas, kurze Auffrischung. ':''}Physik-Thema: "${thema}" (${idx<PHYS_SCHULE.length?'Schulphysik bis Abitur, aber mit echtem Verständnis':'Vertiefung: wie Technik funktioniert'}). ${again}${harder}
 Zeit für diesen Block: ca. 3 Minuten. Ziel: wirklich verstehen, WARUM es so ist und wie Technik damit funktioniert, damit er später selbst Dinge entwickeln kann. Erkläre den Mechanismus als Ursache-Wirkungs-Kette, so konkret wie in diesem Beispiel zur LED: "Halbleiter wird dotiert. n-Schicht: Fremdatome mit einem Elektron zu viel. p-Schicht: Fremdatome mit einem Elektron zu wenig, also Löcher, die sich wie frei bewegliche positive Ladungen verhalten. In Durchlassrichtung werden Elektronen und Löcher aufeinander zu getrieben. In der Grenzschicht rekombinieren sie: Das Elektron fällt auf ein niedrigeres Energieniveau, die Energiedifferenz wird als Photon abgegeben. Die Größe dieser Energielücke bestimmt die Farbe." Dann die Formel mit Einheiten, ein Technik-Beispiel, eine Skizze als SVG (Aufbau, Kräfte, Feldlinien, Schaltung, Energieniveaus) und die Kette als Schritte. Übung abwechselnd: Mechanismus in eigenen Worten erklären, rechnen, oder "wie würdest du X bauen/verbessern", in ca. 2 Minuten lösbar.\nFormat: ${fmt(170,'ca. 2 Minuten')}`;
+  }else if(k==='awissen'){
+    const dom=WISSEN[(S.res.length+new Date().getDate())%WISSEN.length];
+    user=`Zeit: ca. 1 Minute. Ein wirklich wichtiges Stück Allgemeinwissen aus "${dom}", das ein gebildeter Mensch kennen sollte und das im Alltag, Gesprächen oder beim Verstehen der Welt hilft (kein Trivia). Nicht schon gehabt: ${(S.wissenSeen||[]).slice(-60).join('; ')||'-'}. Erkläre was, warum es wichtig ist und ein Beispiel, wenn sinnvoll eine Skizze (Karte, Zeitleiste, Schema). Übung: eine kurze Verständnisfrage.\nFormat: ${fmt(90,'ca. 30 Sekunden')}`;
+  }else if(k==='mueb'||k==='pueb'){
+    const base=k==='mueb'?'mathe':'physik',L=k==='mueb'?MATHE:PHYSIK,cur=S.curr[base]||0;
+    const pool=cur>0?[...Array(cur).keys()]:[0];const recent=pool.slice(-6);idx=(Math.random()<.7?recent:pool)[Math.floor(Math.random()*(Math.random()<.7?recent:pool).length)]??0;
+    idx=Math.min(idx,L.length-1);thema=L[idx];
+    user=`Richtige ${k==='mueb'?'Mathe':'Physik'}-Übungsaufgabe zum schon gelernten Thema "${thema}", wie in einer Abi-Klausur bzw. bei Uni-Themen wie in einer Uni-Klausur. Bearbeitungszeit ca. 10 Minuten: mit Sachkontext und 3-4 Teilaufgaben a), b), c) … von leicht nach schwer. Nutze, wo sinnvoll, auch frühere Themen mit. Eine Skizze als SVG, wenn sie zur Aufgabe gehört (Graph, Körper, Aufbau, Schaltung).
+Dazu genau 3 gestufte Tipps für den Fall, dass er nicht weiterkommt: Tipp 1 nur ein Denkanstoß, Tipp 2 der Ansatz, Tipp 3 der Lösungsweg ohne Endergebnis. Und die vollständige Lösung mit Rechenweg zu jeder Teilaufgabe.
+Format: {"titel":"kurzer Titel","aufgabe":"vollständige Aufgabe mit a), b), c) … (Zeilenumbrüche)","svg":"optional","tipps":["Tipp 1","Tipp 2","Tipp 3"],"loesung":"vollständige Lösung je Teilaufgabe","kriterien":"Bewertung je Teilaufgabe inkl. richtiger Ergebnisse"}`;
+    let b=await ai(blkSys(),user);if(Array.isArray(b))b=b[0]||{};
+    if(!b.aufgabe||!Array.isArray(b.tipps)){b=await ai(blkSys(),user+'\nWICHTIG: genau EIN Objekt mit allen Feldern, tipps als Liste mit 3 Einträgen.');if(Array.isArray(b))b=b[0]||{}}
+    if(!b.aufgabe)throw new Error('Gemini hat eine unvollständige Übung geliefert. Bitte nochmal tippen.');
+    return{kat:k,blk:1,ueb:1,titel:b.titel||thema,thema,idx,aufgabe:b.aufgabe,svg:svgClean(b.svg),tipps:(b.tipps||[]).slice(0,3),loesung:b.loesung||'',kriterien:(b.kriterien||'')+(b.loesung?'\nMusterlösung: '+b.loesung:''),ans:'',grade:null,tipN:0,showSol:false};
   }else if(k==='argument'){
     thema=ARGL[idx%ARGL.length];
     user=`Argumentationstechnik: "${thema}". ${again}Erkläre kurz, was sie ist und warum sie wirkt, ein Beispiel als kurzer Dialog, Schritte zur Anwendung und wie man sie erkennt bzw. kontert. Zeit für diesen Block: ca. 1,5 Minuten. Übung: eine konkrete Alltagssituation, in der er in 3-5 Sätzen argumentiert oder kontert.\nFormat: ${fmt(80,'ca. 1 Minute')}`;
   }else{
     thema=DEDL[idx%DEDL.length];const dom=WISSEN[(S.res.length+new Date().getDate())%WISSEN.length];
-    user=`Deduktion wie Sherlock Holmes: Menschen lesen. Technik: "${thema}". Zeit: ca. 1,5 Minuten. Erkläre kurz, welche konkreten Hinweise es gibt und was sie bedeuten (mit realistischen Wahrscheinlichkeiten, nicht als Gewissheit, und was echte Forschung bzw. Praxis dazu sagt). Ein Beispiel. Liefere IMMER eine Skizze als SVG: eine einfache Figur, Hand oder Szene mit markierten und beschrifteten Indizien (z. B. Uhr am rechten Handgelenk, Tintenfleck an der linken Handkante, Schwielen, abgelaufene Schuhsohle). Dazu ein Wissenshappen aus "${dom}" im Feld "wissen" (2 Sätze). Übung: Beschreibe eine Person so konkret, als sähe er sie (5-7 Sätze, mit unscheinbaren Hinweisen). Er soll ableiten, z. B. Beruf, Links- oder Rechtshänder, Hobby, woher sie gerade kommt, und jede Schlussfolgerung mit Indiz und Wahrscheinlichkeit begründen. Eindeutig genug lösbar.\nFormat: ${fmt(90,'ca. 1 Minute').replace('"aufgabe"','"wissen":"Wissenshappen, 2 Sätze","aufgabe"')}`;
+    user=`Deduktion wie Sherlock Holmes: Menschen lesen. Technik: "${thema}". Zeit: ca. 1,5 Minuten. Erkläre kurz, welche konkreten Hinweise es gibt und was sie bedeuten (mit realistischen Wahrscheinlichkeiten, nicht als Gewissheit, und was echte Forschung bzw. Praxis dazu sagt). Ein Beispiel. Liefere IMMER eine Skizze als SVG: eine einfache Figur, Hand oder Szene mit markierten und beschrifteten Indizien (z. B. Uhr am rechten Handgelenk, Tintenfleck an der linken Handkante, Schwielen, abgelaufene Schuhsohle). Übung: Beschreibe eine Person so konkret, als sähe er sie (5-7 Sätze, mit unscheinbaren Hinweisen). Er soll ableiten, z. B. Beruf, Links- oder Rechtshänder, Hobby, woher sie gerade kommt, und jede Schlussfolgerung mit Indiz und Wahrscheinlichkeit begründen. Eindeutig genug lösbar.\nFormat: ${fmt(90,'ca. 1 Minute')}`;
   }
   let b=await ai(blkSys(),user);if(Array.isArray(b))b=b[0]||{};
   if(!b.aufgabe||!b.erklaerung){b=await ai(blkSys(),user+'\nWICHTIG: genau EIN Objekt mit allen Feldern.');if(Array.isArray(b))b=b[0]||{}}
   if(!b.aufgabe)throw new Error('Gemini hat einen unvollständigen Block geliefert. Bitte nochmal tippen.');
+  if(k==='awissen'&&b.titel){S.wissenSeen=[...(S.wissenSeen||[]),b.titel].slice(-200)}
   return{kat:k,blk:1,titel:b.titel||thema,thema,idx,wdh:!!wdh,erklaerung:b.erklaerung,beispiel:b.beispiel,schritte:Array.isArray(b.schritte)?b.schritte:[],svg:svgClean(b.svg),wissen:b.wissen||'',aufgabe:b.aufgabe,tipp:b.tipp,kriterien:b.kriterien,ans:'',grade:null,showTip:false,...(k==='wort'?{wort:b.titel,bedeutung:b.erklaerung+(b.beispiel?'\n'+b.beispiel:'')}:{})};
 }
 async function makeLern(){
@@ -390,7 +418,7 @@ async function grade(i){
 ${prof()}
 Antworte ausschließlich mit gültigem JSON auf Deutsch.`;
   const known=Object.keys(S.err).slice(-60).join('; ')||'keine';
-  const user=`Kategorie: ${CATS[t.kat].n} (Stufe ${lvl(t.kat).toFixed(1)}/5)\nAufgabe: ${t.aufgabe}\n${t.wort?`Wort: ${t.wort}\nKorrekte Bedeutung: ${t.bedeutung}\n`:''}${t.tech?`Geübte Technik: ${S.tech[t.tech]?.titel}: ${S.tech[t.tech]?.kern}\n`:''}${t.err?`Diese Aufgabe trainiert gezielt den Fehler "${t.err}". Nenne ihn in fehlertypen nur, wenn er wieder auftritt.\n`:''}${t.transfer?`Versteckt nützliche, früher gelernte Technik: "${t.transfer}". Bewerte mit, ob er sie erkannt oder genutzt hat, und erwähne es.\n`:''}${t.blitz?'Unter Zeitdruck geschrieben (45 Sekunden): Bewerte Reaktionsqualität und Wirkung, nicht Länge oder Ausführlichkeit.\n':''}${t.spoken?'Die Antwort wurde per Diktat GESPROCHEN: Bewerte sie als gesprochene Sprache (Struktur, Füllwörter, Klarheit, Wirkung), ignoriere Zeichensetzung und Groß-/Kleinschreibung.\n':''}${['logik','praxis','wissen','mathe','physik'].includes(t.kat)?'Rechne bzw. leite die Lösung zuerst selbst vollständig und sorgfältig her (Einheiten, Zwischenschritte), bevor du bewertest. Bewerte erst danach.\n':''}Bewertungskriterien: ${t.kriterien}\n\nAntwort:\n"""${t.ans}"""\n\nBereits bekannte Fehlertypen (gleiche Bezeichnung wiederverwenden, wenn passend): ${known}\n\nFormat:\n{"punkte":ganze Zahl 0-10,"fazit":"ein Satz","gut":"was wirklich gut war","besser":"konkret, was fehlt oder falsch ist und wie es besser geht","profi":"was ein Profi zusätzlich gesehen oder gemacht hätte","fehler":["falsch → richtig"],"fehlertypen":["kurze, stabile Bezeichnung jedes Fehlers, der wiederkehren kann, z. B. 'Komma vor Nebensatz', 'Grenzfälle nicht geprüft', 'Bedürfnis des Gegenübers ignoriert', 'zu lang statt auf den Punkt'"],"muster":"eine starke Beispielantwort bzw. die Lösung mit Weg"}`;
+  const user=`Kategorie: ${CATS[t.kat].n} (Stufe ${lvl(t.kat).toFixed(1)}/5)\nAufgabe: ${t.aufgabe}\n${t.wort?`Wort: ${t.wort}\nKorrekte Bedeutung: ${t.bedeutung}\n`:''}${t.tech?`Geübte Technik: ${S.tech[t.tech]?.titel}: ${S.tech[t.tech]?.kern}\n`:''}${t.err?`Diese Aufgabe trainiert gezielt den Fehler "${t.err}". Nenne ihn in fehlertypen nur, wenn er wieder auftritt.\n`:''}${t.transfer?`Versteckt nützliche, früher gelernte Technik: "${t.transfer}". Bewerte mit, ob er sie erkannt oder genutzt hat, und erwähne es.\n`:''}${t.blitz?'Unter Zeitdruck geschrieben (45 Sekunden): Bewerte Reaktionsqualität und Wirkung, nicht Länge oder Ausführlichkeit.\n':''}${t.spoken?'Die Antwort wurde per Diktat GESPROCHEN: Bewerte sie als gesprochene Sprache (Struktur, Füllwörter, Klarheit, Wirkung), ignoriere Zeichensetzung und Groß-/Kleinschreibung.\n':''}${['logik','praxis','wissen','mathe','physik'].includes(t.kat)?'Rechne bzw. leite die Lösung zuerst selbst vollständig und sorgfältig her (Einheiten, Zwischenschritte), bevor du bewertest. Bewerte erst danach.\n':''}${t.ueb?`Er hat ${t.tipN||0} von 3 Tipps genutzt${t.showSol?' und die Lösung vor der Abgabe angesehen (dann höchstens 4 Punkte)':''}. Bewerte jede Teilaufgabe einzeln und nenne im Fazit, welche Teilaufgaben richtig waren.\n`:''}Bewertungskriterien: ${t.kriterien}\n\nAntwort:\n"""${t.ans}"""\n\nBereits bekannte Fehlertypen (gleiche Bezeichnung wiederverwenden, wenn passend): ${known}\n\nFormat:\n{"punkte":ganze Zahl 0-10,"fazit":"ein Satz","gut":"was wirklich gut war","besser":"konkret, was fehlt oder falsch ist und wie es besser geht","profi":"was ein Profi zusätzlich gesehen oder gemacht hätte","fehler":["falsch → richtig"],"fehlertypen":["kurze, stabile Bezeichnung jedes Fehlers, der wiederkehren kann, z. B. 'Komma vor Nebensatz', 'Grenzfälle nicht geprüft', 'Bedürfnis des Gegenübers ignoriert', 'zu lang statt auf den Punkt'"],"muster":"eine starke Beispielantwort bzw. die Lösung mit Weg"}`;
   const g=await ai(sys,user);
   g.punkte=Math.max(0,Math.min(10,Math.round(+g.punkte||0)));
   const first=!t.grade;if(first)t.first=g.punkte;t.grade=g;
@@ -404,7 +432,7 @@ Antworte ausschließlich mit gültigem JSON auf Deutsch.`;
     if(t.abruf&&S.tech[t.abruf]){const x=S.tech[t.abruf];if(g.punkte>=7){x.box=Math.min(5,(x.box||1)+1);x.due=addDays(today(),[1,2,4,8,16,32][x.box])}else{x.box=1;x.due=addDays(today(),1);if(g.punkte<4)x.relearn=true}}
     if(t.tech&&S.tech[t.tech]){const x=S.tech[t.tech];if(g.punkte<5){x.relearn=true;x.due=today()}else if(g.punkte>=8){x.box=Math.max(x.box||1,4);x.due=addDays(today(),14)}}
   }
-  if(first&&t.blk&&t.kat!=='wort'&&!t.wdh){const k=t.kat,C=S.curr;
+  if(first&&t.blk&&!t.ueb&&!['wort','awissen'].includes(t.kat)&&!t.wdh){const k=t.kat,C=S.curr;
     if(k==='mathe'||k==='physik'){if(g.punkte>=8){C.ok[k]=(C.ok[k]||0)+1;C.tries[k]=0;if(C.ok[k]>=2){C[k]=(t.idx??C[k])+1;C.ok[k]=0}}else if(g.punkte<5){C.tries[k]=(C.tries[k]||0)+1;C.last[k]=g.besser||''}}
     else{if(g.punkte>=5||(C.tries[k]||0)>=1){C[k]=(t.idx??C[k])+1;C.tries[k]=0}else{C.tries[k]=(C.tries[k]||0)+1;C.last[k]=g.besser||''}}
     const id=k+':'+(t.idx??0);if(!S.tech[id])S.tech[id]={titel:t.titel,kern:t.erklaerung,kontern:(t.schritte||[]).join(' → '),mod:'blk',d:today(),box:1,due:addDays(today(),1)}}
@@ -657,8 +685,8 @@ function vHeute(){
     head('Heute',new Date().toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long'}));
     const C=S.curr;
     return `${cyc()}${S.set.key?'':'<div class="card"><b>Noch kein API-Key.</b><p class="mut">Unter Einstellungen den Key eintragen.</p></div>'}
-    <div class="card lesson"><h2>${sun?'Wiederholung + neues Wort':'Dein Training für heute'}</h2><p class="mut">${ks.length} kurze Blöcke, zusammen ca. 10 Minuten. Jeder Block: kurz erklärt, dann eine Übung.${sun?' Sonntags wiederholst du in Mathe und Physik frühere Themen.':''}</p>
-    <ul>${ks.map(k=>`<li><b>${esc(BLKN[k])}</b> <span class="mut">(${{wort:'1',mathe:'3',physik:'3',argument:'1,5',deduktion:'1,5'}[k]} Min.)</span>${k==='mathe'?`: ${esc(MATHE[Math.min(C.mathe,MATHE.length-1)])}`:k==='physik'?`: ${esc(PHYSIK[Math.min(C.physik,PHYSIK.length-1)])}`:k==='argument'?`: ${esc(ARGL[C.argument%ARGL.length])}`:k==='deduktion'?`: ${esc(DEDL[C.deduktion%DEDL.length])}`:''}</li>`).join('')}</ul>
+    <div class="card lesson"><h2>${sun?'Wiederholung + neues Wort':'Dein Training für heute'}</h2><p class="mut">${ks.length} Blöcke. Lernteil ca. 10 Minuten, dazu je eine Übungsaufgabe in Mathe und Physik mit ca. 10 Minuten. Welche Blöcke du willst, stellst du unter Einstellungen ein.${sun?' Sonntags wiederholst du in Mathe und Physik frühere Themen.':''}</p>
+    <ul>${ks.map(k=>`<li><b>${esc(BLKN[k])}</b> <span class="mut">(${BMIN[k]} Min.)</span>${k==='mathe'?`: ${esc(MATHE[Math.min(C.mathe,MATHE.length-1)])}`:k==='physik'?`: ${esc(PHYSIK[Math.min(C.physik,PHYSIK.length-1)])}`:k==='argument'?`: ${esc(ARGL[C.argument%ARGL.length])}`:k==='deduktion'?`: ${esc(DEDL[C.deduktion%DEDL.length])}`:''}</li>`).join('')}</ul>
     <div class="row">${btn('make','Training starten','p','make')}</div><div class="err" id="err"></div></div>${backup}`;
   }
   const done=d.tasks.filter(t=>t.grade).length,tot=Math.max(d.tasks.length,d.want||0);
@@ -686,23 +714,40 @@ function lessonCard(L,open){
   <h3>Kontern / Anwenden</h3><div class="txt">${esc(L.kontern)}</div>
   <h3>Was die meisten nicht wissen</h3><div class="txt">${esc(L.profi)}</div>${L.quelle?`<h3>Quelle & Evidenz</h3><div class="txt">${esc(L.quelle)}${L.evidenz?'\nBeleglage: '+esc(L.evidenz):''}</div>`:''}</details></div>`;
 }
+function uebCard(t,i){
+  const g=t.grade,b=busy['g'+i];const col=g?(g.punkte>=8?'var(--ok)':g.punkte>=5?'var(--mid)':'var(--bad)'):'';const n=t.tipN||0;
+  return `<div class="card blk b-${t.kat} ${g?'done':''}" id="c${i}">
+  <span class="chip">${esc(BLKN[t.kat])}</span><span class="kat2"> ca. 10 Min. · Thema: ${esc(t.thema)}</span>
+  <h2 style="margin-top:8px">${esc(t.titel)}</h2>
+  ${t.svg?`<div class="svgbox">${t.svg}</div>`:''}
+  <div class="task">${esc(t.aufgabe)}</div>
+  ${(t.tipps||[]).slice(0,n).map((x,j)=>`<div class="hint"><b>Tipp ${j+1}:</b> ${esc(x)}</div>`).join('')}
+  ${t.showSol||g?`<details ${t.showSol&&!g?'open':''} style="margin-top:8px"><summary>Lösung</summary><div class="txt">${esc(t.loesung)}</div></details>`:''}
+  <textarea id="a${i}" data-i="${i}" style="min-height:140px;margin-top:10px" placeholder="Deine Lösung mit Rechenweg, Teilaufgabe für Teilaufgabe …">${esc(t.ans)}</textarea>
+  <div class="row">${!g&&n<(t.tipps||[]).length?`<button data-a="utip" data-i="${i}">Tipp ${n+1} von ${(t.tipps||[]).length}</button>`:''}${!g&&!t.showSol&&n>=(t.tipps||[]).length?`<button data-a="usol" data-i="${i}">Lösung zeigen</button>`:''}<button data-a="ask" data-i="${i}">Coach fragen</button>
+  <button class="p" data-a="grade" data-i="${i}" ${b?'disabled':''}>${b?'<span class="spin"></span>KI prüft':g?'Nochmal prüfen':'Abgeben'}</button></div>
+  <div class="err" id="e${i}"></div>
+  ${g?`<div class="fb"><div class="score"><b style="color:${col}">${g.punkte}/10</b><span>${esc(g.fazit)}</span></div>${g.besser?`<h3>Besser machen</h3><div class="txt">${esc(g.besser)}</div>`:''}</div>`:''}
+  </div>`;
+}
 function blockCard(t,i){
+  if(t.ueb)return uebCard(t,i);
   const g=t.grade,b=busy['g'+i],bk=busy['re'+i]||busy['sk'+i];
   const col=g?(g.punkte>=8?'var(--ok)':g.punkte>=5?'var(--mid)':'var(--bad)'):'';
   const k=t.kat,C=S.curr;
   const prog=k==='mathe'?`${t.idx<MATHE_ABI.length?'Abi':'Uni'} · Thema ${(t.idx??0)+1}/${t.idx<MATHE_ABI.length?MATHE_ABI.length:MATHE.length}`:k==='physik'?`${t.idx<PHYS_SCHULE.length?'Schule':'Vertiefung'} · Thema ${(t.idx??0)+1}/${t.idx<PHYS_SCHULE.length?PHYS_SCHULE.length:PHYSIK.length}`:'';
-  return `<div class="card ${g?'done':''}" id="c${i}">
-  <div class="kat">${esc(BLKN[k]||CATS[k]?.n)} · ca. ${{wort:'1',mathe:'3',physik:'3',argument:'1,5',deduktion:'1,5'}[k]||'2'} Min.${prog?' · '+prog:''}${t.wdh?' · Wiederholung':''}${(k==='mathe'||k==='physik')&&C.ok[k]&&!t.wdh?' · 1 von 2 geschafft':''}</div>
-  <h2>${esc(t.titel)}</h2>
+  return `<div class="card blk b-${k} ${g?'done':''}" id="c${i}">
+  <span class="chip">${esc(BLKN[k]||CATS[k]?.n)}</span><span class="kat2"> ca. ${BMIN[k]||'2'} Min.${prog?' · '+prog:''}${t.wdh?' · Wiederholung':''}${(k==='mathe'||k==='physik')&&C.ok[k]&&!t.wdh?' · 1 von 2 geschafft':''}</span>
+  <h2 style="margin-top:8px">${esc(t.titel)}</h2>
   <div class="txt">${esc(t.erklaerung)}</div>
-  ${t.svg?`<div style="margin:10px 0">${t.svg}</div>`:''}
-  ${t.schritte?.length?`<h3>${k==='wort'?'So benutzt du es':'So gehst du vor'}</h3><ol style="margin:4px 0;padding-left:22px">${t.schritte.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`:''}
-  ${t.beispiel?`<h3>Beispiel</h3><div class="txt">${esc(t.beispiel)}</div>`:''}
+  ${t.svg?`<div class="svgbox">${t.svg}</div>`:''}
+  ${t.schritte?.length?`<h3>${k==='wort'?'So benutzt du es':k==='physik'?'So funktioniert es':'So gehst du vor'}</h3><ol class="steps">${t.schritte.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`:''}
+  ${t.beispiel?`<h3>Beispiel</h3><div class="txt ex">${esc(t.beispiel)}</div>`:''}
   ${t.wissen?`<div class="tip"><b>Wissen:</b> ${esc(t.wissen)}</div>`:''}
-  ${!g&&k!=='wort'?`<div class="row">${btn('reex','Anders erklären','','re'+i,`data-i="${i}"`)}${(k==='mathe'||k==='physik')&&!t.wdh?btn('skip','Kann ich schon','','sk'+i,`data-i="${i}"`):''}</div>`:''}
-  <h3>Deine Übung</h3><div class="txt"><b>${esc(t.aufgabe)}</b></div>
+  ${!g&&!['wort','awissen'].includes(k)?`<div class="row">${btn('reex','Anders erklären','','re'+i,`data-i="${i}"`)}${(k==='mathe'||k==='physik')&&!t.wdh?btn('skip','Kann ich schon','','sk'+i,`data-i="${i}"`):''}</div>`:''}
+  <h3>Deine Übung</h3><div class="task">${esc(t.aufgabe)}</div>
   ${t.showTip?`<div class="tip"><b>Denkanstoß:</b> ${esc(t.tipp)}</div>`:''}
-  <textarea id="a${i}" data-i="${i}" style="min-height:100px;margin-top:8px" placeholder="Deine Antwort, gern mit Rechenweg …">${esc(t.ans)}</textarea>
+  <textarea id="a${i}" data-i="${i}" style="min-height:100px;margin-top:8px" placeholder="${k==='mathe'||k==='physik'?'Deine Antwort mit Rechenweg …':k==='wort'?'Dein Satz …':'Deine Antwort …'}">${esc(t.ans)}</textarea>
   <div class="row">${t.showTip||g?'':`<button data-a="tip" data-i="${i}">Denkanstoß</button>`}<button data-a="ask" data-i="${i}">Coach fragen</button>
   <button class="p" data-a="grade" data-i="${i}" ${b||bk?'disabled':''}>${b?'<span class="spin"></span>KI prüft':g?'Nochmal prüfen':'Abgeben'}</button></div>
   <div class="err" id="e${i}"></div>
@@ -985,6 +1030,8 @@ $('v').addEventListener('click',async e=>{
   if(a==='gqdel'){S.goalQ.splice(+b.dataset.j,1);save();render()}
   if(a==='pathdel'){if(!confirm('Lernpfad entfernen? Gelernte Lektionen bleiben.'))return;S.paths.splice(+b.dataset.j,1);save();render()}
   if(a==='prof')await run('prof',updateProfile,'perr');
+  if(a==='utip'){const t=S.days[today()].tasks[i];t.tipN=Math.min((t.tipN||0)+1,(t.tipps||[]).length);save();render();$('c'+i)?.scrollIntoView({block:'nearest'})}
+  if(a==='usol'){if(!confirm('Lösung ansehen? Dann zählt die Aufgabe höchstens 4 Punkte.'))return;const t=S.days[today()].tasks[i];t.showSol=true;save();render();$('c'+i)?.scrollIntoView({block:'nearest'})}
   if(a==='reex'){await run('re'+i,()=>reexplain(i),'e'+i);$('c'+i)?.scrollIntoView({block:'start'})}
   if(a==='skip'){if(!confirm('Thema überspringen? Es geht direkt mit dem nächsten Thema weiter.'))return;await run('sk'+i,()=>skipTopic(i),'e'+i);$('c'+i)?.scrollIntoView({block:'start'})}
   if(a==='tip'){S.days[today()].tasks[i].showTip=true;save();render();$('c'+i)?.scrollIntoView({block:'nearest'})}
