@@ -6,99 +6,106 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self' https: http:; font-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#1f4fa8">
-<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Denktrainer">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <title>Denktraining</title>
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f6f3ea,#17201c);--card:light-dark(#fffdf7,#1f2a25);--ink:light-dark(#1c2340,#eef3ec);--mut:light-dark(#66697a,#a9b8ad);--line:light-dark(#e3ddcc,#33433b);--grid:light-dark(rgba(60,90,160,.07),rgba(240,250,240,.05));--acc:light-dark(#26357a,#2f6b55);--acc2:light-dark(#26357a,#9fd8b8);--soft:light-dark(#eef1fb,#25332d);--ok:#1f8a55;--mid:#c58a12;--bad:#c63c2e;--hl:light-dark(#fff2a8,#4b5a2a);
---c-wort:#7a4fd0;--c-wissen:#c07a10;--c-mathe:#2f5bd8;--c-mueb:#2f5bd8;--c-physik:#0d8f86;--c-pueb:#0d8f86;--c-argument:#cf3b52;--c-deduktion:#2d6b3f}
+:root{color-scheme:light dark;--bg:light-dark(#f2f2f7,#000);--card:light-dark(#fff,#1c1c1e);--card2:light-dark(#f2f2f7,#2c2c2e);--ink:light-dark(#1c1c1e,#f5f5f7);--mut:light-dark(#8a8a8e,#98989f);--line:light-dark(#e5e5ea,#38383a);--acc:light-dark(#007aff,#0a84ff);--acc2:light-dark(#007aff,#0a84ff);--soft:light-dark(#eef4ff,#13233b);--ok:light-dark(#248a3d,#30d158);--mid:light-dark(#c77700,#ffb340);--bad:light-dark(#d70015,#ff453a);--hl:light-dark(#fff6d6,#3a3214);
+--c-wort:#af52de;--c-wissen:#ff9500;--c-mathe:#007aff;--c-physik:#30b0c7;--c-argument:#ff3b30;--c-deduktion:#34c759}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg) repeating-linear-gradient(0deg,var(--grid) 0 1px,transparent 1px 22px),var(--bg);background:repeating-linear-gradient(0deg,var(--grid) 0 1px,transparent 1px 22px),repeating-linear-gradient(90deg,var(--grid) 0 1px,transparent 1px 22px),var(--bg);color:var(--ink);font:16.5px/1.6 ui-rounded,"SF Pro Rounded",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
-header{background:var(--acc);color:#fff;padding:calc(16px + env(safe-area-inset-top)) 18px 20px;border-bottom:4px solid light-dark(#d84a4a,#e9e2c6)}
-.hrow{display:flex;justify-content:space-between;align-items:center;gap:10px;max-width:720px;margin:0 auto}
-header h1{margin:0;font-size:30px;line-height:1.05;font-weight:800;letter-spacing:-.01em}
-header p{margin:4px auto 0;opacity:.85;font-size:14px;max-width:720px}
-header .gear{background:transparent;color:#fff;border-color:rgba(255,255,255,.4);font-size:14px;min-height:38px;padding:0 12px}
-.prog{height:8px;background:rgba(255,255,255,.25);border-radius:4px;overflow:hidden;margin:10px auto 0;max-width:720px}
-.prog i{display:block;height:100%;background:#fff}
-main{max-width:720px;margin:0 auto;padding:16px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:16px;box-shadow:0 1px 0 var(--line),0 6px 18px -12px rgba(30,40,80,.35)}
-.blk{--c:var(--acc2);border-top:5px solid var(--c)}
-.chip{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;color:#fff;background:var(--c,var(--acc));padding:3px 10px;border-radius:999px}
-.chip+.kat2{margin-left:6px}.kat2{font-size:12.5px;color:var(--mut);font-weight:600}
-.steps{counter-reset:st;list-style:none;padding:0;margin:6px 0}.steps li{counter-increment:st;position:relative;padding:4px 0 4px 34px}.steps li::before{content:counter(st);position:absolute;left:0;top:4px;width:24px;height:24px;border-radius:50%;background:var(--c,var(--acc));color:#fff;font-size:13px;font-weight:700;display:grid;place-items:center}
-.ex{background:var(--soft);border-radius:12px;padding:10px 12px;margin-top:6px}
-.hint{background:var(--hl);border-radius:10px;padding:8px 12px;margin-top:8px}
-.task{font-weight:600;white-space:pre-wrap;border-left:3px solid var(--c,var(--acc));padding-left:12px}
-.svgbox{background:light-dark(#fff,#22302a);border:1px solid var(--line);border-radius:12px;padding:6px;margin:10px 0}
-.lesson{border-color:var(--acc2);border-width:2px}
-h1,h2{font-family:ui-rounded,"SF Pro Rounded",system-ui,sans-serif}
-.kat{font-size:13px;color:var(--acc2);font-weight:700}
-h2{font-size:20px;margin:2px 0 8px;line-height:1.2}
-h3{font-size:16px;margin:14px 0 4px}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.47 -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+header{position:sticky;top:0;z-index:4;background:light-dark(rgba(242,242,247,.82),rgba(0,0,0,.78));backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);padding:calc(10px + env(safe-area-inset-top)) 20px 12px}
+.hrow{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;max-width:720px;margin:0 auto}
+header h1{margin:0;font:700 34px/1.1 -apple-system,"SF Pro Display",system-ui,sans-serif;letter-spacing:.01em}
+header p{margin:2px auto 0;color:var(--mut);font-size:15px;max-width:720px}
+header .gear{background:var(--card2);color:var(--acc);border:0;font-size:15px;min-height:34px;padding:0 14px;border-radius:999px}
+.prog{height:4px;background:var(--line);border-radius:2px;overflow:hidden;margin:10px auto 0;max-width:720px}
+.prog i{display:block;height:100%;background:var(--acc);border-radius:2px;transition:width .4s}
+main{max-width:720px;margin:0 auto;padding:6px 16px 16px}
+.card{background:var(--card);border:0;border-radius:22px;padding:18px;margin-bottom:14px;box-shadow:light-dark(0 1px 2px rgba(0,0,0,.04),none)}
+.lesson{box-shadow:inset 0 0 0 2px var(--acc)}
+.blk{--c:var(--acc)}
+.chip{display:inline-flex;align-items:center;font-size:13px;font-weight:600;color:var(--c,var(--acc));background:color-mix(in srgb,var(--c,var(--acc)) 14%,transparent);padding:4px 11px;border-radius:999px}
+.kat{font-size:13px;color:var(--acc);font-weight:600}.kat2{font-size:13px;color:var(--mut);margin-left:6px}
+h2{font:700 22px/1.22 -apple-system,"SF Pro Display",system-ui,sans-serif;margin:8px 0 8px;letter-spacing:.005em}
+h3{font-size:15px;font-weight:600;color:var(--mut);margin:16px 0 6px;text-transform:none}
 .txt{white-space:pre-wrap}
-textarea,input,select{width:100%;font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px}
-textarea{min-height:130px;resize:vertical}
-button{font:600 16px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
-button.p{background:var(--acc);border-color:var(--acc);color:#fff}
-button:disabled{opacity:.5}
-:focus-visible{outline:3px solid var(--acc2);outline-offset:2px}
-.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.steps{counter-reset:st;list-style:none;padding:0;margin:4px 0}.steps li{counter-increment:st;position:relative;padding:5px 0 5px 36px}.steps li::before{content:counter(st);position:absolute;left:0;top:5px;width:24px;height:24px;border-radius:50%;background:var(--c,var(--acc));color:#fff;font-size:13px;font-weight:700;display:grid;place-items:center}
+.ex{background:var(--card2);border-radius:14px;padding:12px 14px}
+.hint{background:var(--hl);border-radius:14px;padding:10px 14px;margin-top:10px}
+.task{font-weight:600;white-space:pre-wrap;background:var(--card2);border-radius:14px;padding:12px 14px}
+.svgbox{background:light-dark(#fbfbfd,#141416);border-radius:16px;padding:10px;margin:12px 0}
+.svgbox svg{display:block;width:100%;height:auto;max-height:280px}
+.corr{background:var(--card2);border-radius:14px;padding:12px 14px;line-height:1.7}
+del{color:var(--bad);text-decoration-thickness:2px;background:color-mix(in srgb,var(--bad) 10%,transparent);border-radius:4px;padding:0 2px}
+ins{color:var(--ok);text-decoration:none;font-weight:600;background:color-mix(in srgb,var(--ok) 14%,transparent);border-radius:4px;padding:0 3px;margin-left:2px}
+textarea,input,select{width:100%;font:17px/1.4 -apple-system,system-ui,sans-serif;color:var(--ink);background:var(--card2);border:0;border-radius:14px;padding:12px 14px;outline:none}
+textarea{min-height:120px;resize:vertical}
+textarea:focus,input:focus,select:focus{box-shadow:0 0 0 2px var(--acc)}
+button{font:600 17px -apple-system,system-ui,sans-serif;min-height:48px;padding:0 18px;border-radius:14px;border:0;background:var(--card2);color:var(--acc);cursor:pointer;transition:transform .1s,opacity .2s}
+button:active{transform:scale(.97);opacity:.8}
+button.p{background:var(--acc);color:#fff}
+button:disabled{opacity:.45}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .row>button{flex:1 1 auto}
-.mut{color:var(--mut);font-size:14px}
-.tip{background:var(--soft);border-radius:10px;padding:10px;margin-top:10px;font-size:15px}
-.score{display:flex;align-items:center;gap:12px;margin:12px 0 4px}
-.score b{font-size:34px;line-height:1}
-.fb{border-top:1px solid var(--line);margin-top:12px;padding-top:4px}
+.mut{color:var(--mut);font-size:15px}
+.tip{background:var(--soft);border-radius:14px;padding:10px 14px;margin-top:10px;font-size:15px}
+.score{display:flex;align-items:center;gap:12px;margin:14px 0 4px}
+.score b{font:700 34px/1 -apple-system,"SF Pro Display",system-ui,sans-serif}
+.fb{border-top:1px solid var(--line);margin-top:16px;padding-top:4px}
 ul{margin:4px 0;padding-left:20px}
-details summary{cursor:pointer;font-weight:600;min-height:34px;padding-top:6px}
-.done{opacity:.8}
-nav{position:fixed;inset:auto 0 0 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);z-index:5}
-nav button{border:0;border-radius:0;background:none;font-size:13px;min-height:58px;color:var(--mut);padding:0 4px}
-nav button.on{color:var(--acc2);box-shadow:inset 0 3px var(--acc2)}
-.bar{display:grid;grid-template-columns:8.5em minmax(0,1fr) 3.2em;gap:8px;align-items:center;font-size:14px;margin:6px 0}
-.bar span:last-child{text-align:right;font-variant-numeric:tabular-nums}
-.bar div{height:10px;background:var(--line);border-radius:5px;overflow:hidden}.bar div i{display:block;height:100%;background:var(--acc2)}
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-.stats div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px}
-.stats b{display:block;font-size:26px;line-height:1.1}
+details summary{cursor:pointer;font-weight:600;color:var(--acc);min-height:40px;padding-top:10px;list-style:none}
+details summary::-webkit-details-marker{display:none}
+details>summary::after{content:" ›";display:inline-block;transition:transform .2s}details[open]>summary::after{transform:rotate(90deg)}
+.done{opacity:1}
+nav{position:fixed;inset:auto 0 0 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:light-dark(rgba(249,249,249,.88),rgba(22,22,24,.88));backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-top:.5px solid var(--line);padding-bottom:env(safe-area-inset-bottom);z-index:5}
+nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:0;border-radius:0;background:none;font-size:11px;font-weight:500;min-height:54px;color:var(--mut);padding:4px 2px}
+nav svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+nav button.on{color:var(--acc)}nav button.on svg{stroke-width:2.2}
+.bar{display:grid;grid-template-columns:8.5em minmax(0,1fr) 3.2em;gap:8px;align-items:center;font-size:15px;margin:8px 0}
+.bar span:last-child{text-align:right;font-variant-numeric:tabular-nums;color:var(--mut)}
+.bar div{height:8px;background:var(--card2);border-radius:4px;overflow:hidden}.bar div i{display:block;height:100%;background:var(--acc);border-radius:4px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.stats div{background:var(--card);border-radius:18px;padding:12px}
+.stats b{display:block;font:700 28px/1.1 -apple-system,"SF Pro Display",system-ui,sans-serif}
 .stats span{font-size:12px;color:var(--mut)}
-.big{font-size:clamp(30px,9vw,52px);font-weight:800;text-align:center;line-height:1.1;margin:22px 0;overflow-wrap:anywhere}
-.timer{font-size:56px;font-weight:800;text-align:center;font-variant-numeric:tabular-nums;color:var(--acc2)}
-label{display:block;font-weight:600;font-size:14px;margin:12px 0 4px}
-.chk{display:flex;align-items:center;gap:10px;font-weight:400;font-size:16px;margin:6px 0}
-.chk input{width:22px;height:22px}
+.big{font:700 clamp(30px,9vw,52px)/1.1 -apple-system,system-ui,sans-serif;text-align:center;margin:22px 0;overflow-wrap:anywhere}
+.timer{font:700 56px/1 -apple-system,system-ui,sans-serif;text-align:center;font-variant-numeric:tabular-nums;color:var(--acc)}
+label{display:block;font-weight:600;font-size:14px;color:var(--mut);margin:14px 0 6px}
+.chk{display:flex;align-items:center;gap:12px;font-weight:400;font-size:17px;color:var(--ink);margin:0;padding:10px 0;border-bottom:.5px solid var(--line)}
+.chk input{width:22px;height:22px;accent-color:var(--acc)}
 .err{color:var(--bad);font-size:14px;margin-top:8px;white-space:pre-wrap}
-.okm{color:var(--ok);font-size:14px;margin-top:8px}
-.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:14px}
-.seg button{padding:0 6px;font-size:15px}
-.seg button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
-.msg{padding:10px 12px;border-radius:12px;margin:8px 0;white-space:pre-wrap;max-width:92%}
-.msg.u{background:var(--acc);color:#fff;margin-left:auto}
-.msg.a{background:var(--card);border:1px solid var(--line)}
-.ctx{font-size:13px;background:var(--soft);border-radius:8px;padding:8px;margin-bottom:8px}
-.erl{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid var(--line);font-size:15px}
+.okm{color:var(--ok);font-size:15px;margin-top:8px}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;margin-bottom:14px;background:var(--card2);padding:2px;border-radius:12px}
+.seg button{padding:0 6px;font-size:14px;min-height:34px;border-radius:10px;background:none;color:var(--ink);font-weight:500}
+.seg button.on{background:var(--card);color:var(--ink);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.msg{padding:10px 14px;border-radius:20px;margin:6px 0;white-space:pre-wrap;max-width:85%;width:fit-content}
+.msg.u{background:var(--acc);color:#fff;margin-left:auto;border-bottom-right-radius:6px}
+.msg.a{background:var(--card);border-bottom-left-radius:6px}
+.ctx{font-size:13px;background:var(--soft);border-radius:12px;padding:8px 12px;margin-bottom:8px}
+.erl{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:.5px solid var(--line);font-size:15px}
 .erl s{color:var(--mut)}
 .spin{display:inline-block;width:16px;height:16px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:r .8s linear infinite;vertical-align:-3px;margin-right:6px}
 @keyframes r{to{transform:rotate(1turn)}}
-@media(prefers-reduced-motion:reduce){.spin{animation:none}}
+@media(prefers-reduced-motion:reduce){.spin{animation:none}*{transition:none!important}}
 @media(max-width:420px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.b-wort{--c:var(--c-wort)}.b-wissen{--c:var(--c-wissen)}.b-mathe,.b-mueb{--c:var(--c-mathe)}.b-physik,.b-pueb{--c:var(--c-physik)}.b-argument{--c:var(--c-argument)}.b-deduktion{--c:var(--c-deduktion)}
 body.locked nav,body.locked .gear{display:none}
+.b-wort{--c:var(--c-wort)}.b-awissen{--c:var(--c-wissen)}.b-mathe,.b-mueb{--c:var(--c-mathe)}.b-physik,.b-pueb{--c:var(--c-physik)}.b-argument{--c:var(--c-argument)}.b-deduktion{--c:var(--c-deduktion)}
 </style>
 </head>
 <body>
 <header><div class="hrow"><h1 id="ht">Heute</h1><button class="gear" data-go="setup">Einstellungen</button></div><p id="hs"></p><div class="prog" id="hp" hidden><i></i></div></header>
 <main id="v"></main>
 <nav>
-<button data-v="heute" class="on">Heute</button>
-<button data-v="plan">Plan</button>
-<button data-v="coach">Coach</button>
-<button data-v="sport">Sport</button>
-<button data-v="stand">Ich</button>
+<button data-v="heute" class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z"/></svg><span>Heute</span></button>
+<button data-v="plan"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg><span>Plan</span></button>
+<button data-v="coach"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><span>Coach</span></button>
+<button data-v="sport"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h3l3-7 4 14 3-7h5"/></svg><span>Sport</span></button>
+<button data-v="stand"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.5-6 8-6s7 2 8 6"/></svg><span>Ich</span></button>
 </nav>
 <script>
 {
@@ -188,6 +195,8 @@ const addDays=(d,n)=>{const x=new Date(d+'T12:00');x.setDate(x.getDate()+n);retu
 const daysBetween=(a,b)=>Math.round((new Date(b+'T12:00')-new Date(a+'T12:00'))/864e5);
 const lvl=k=>S.lvl[k]??2;
 const $=id=>document.getElementById(id);
+const corr=s=>esc(s).replace(/\[\[([^\]]*?)→([^\]]*?)\]\]/g,(m,a,b)=>`${a.trim()?`<del>${a}</del>`:''}<ins>${b}</ins>`);
+const fixBox=g=>g&&(g.korrektur||g.fehlerstelle)?`${g.fehlerstelle?`<div class="hint"><b>Hier liegt der Fehler:</b> ${esc(g.fehlerstelle)}</div>`:''}${g.korrektur?`<h3>Deine Lösung, korrigiert</h3><div class="txt corr">${corr(g.korrektur)}</div>`:''}`:'';
 const li=a=>Array.isArray(a)&&a.length?`<ul>${a.map(x=>`<li>${esc(typeof x==='object'?Object.values(x).join(' · '):x)}</li>`).join('')}</ul>`:'';
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 let view=locked?'lock':'heute',busy={},coachMode='frage';
@@ -204,7 +213,7 @@ const prof=()=>`Nutzer: ${S.set.name}, ${S.set.about}\nZiele: ${S.goals}${pathCt
 /* ================= KI ================= */
 function fixJ(t){let o='',q=false,e=false;for(const ch of t){if(q){if(e){e=false;o+=ch;continue}if(ch==='\\'){e=true;o+=ch;continue}if(ch==='"'){q=false;o+=ch;continue}if(ch==='\n'){o+='\\n';continue}if(ch==='\r')continue;if(ch==='\t'){o+='\\t';continue}o+=ch}else{if(ch==='"')q=true;o+=ch}}return o.replace(/,\s*([}\]])/g,'$1')}
 function parseJ(c){c=String(c).replace(/<think>[\s\S]*?<\/think>/g,'').replace(/```(json)?/g,'');const ia=c.indexOf('['),io=c.indexOf('{');const arr=ia>=0&&(io<0||ia<io);const a=arr?ia:io,b=arr?c.lastIndexOf(']'):c.lastIndexOf('}');if(a<0||b<a)throw new Error('BADJSON');const t=c.slice(a,b+1);try{return JSON.parse(t)}catch(e){try{return JSON.parse(fixJ(t))}catch(e2){throw new Error('BADJSON')}}}
-const VER='28';
+const VER='29';
 const GMODELS=['gemini-flash-lite-latest','gemini-3.1-flash-lite','gemini-3.5-flash-lite','gemini-2.5-flash-lite','gemini-flash-latest'];
 let lastCall=0;
 const waitVisible=()=>document.hidden?new Promise(r=>{const f=()=>{if(!document.hidden){document.removeEventListener('visibilitychange',f);r()}};document.addEventListener('visibilitychange',f)}):Promise.resolve();
@@ -298,7 +307,7 @@ function svgClean(src){
   try{if(!src||!/<svg/i.test(src))return '';
     const doc=new DOMParser().parseFromString(src.slice(src.indexOf('<svg')),'image/svg+xml');const root=doc.documentElement;if(root.nodeName!=='svg'||doc.querySelector('parsererror'))return '';
     const okT=new Set(['svg','g','line','path','circle','ellipse','rect','polyline','polygon','text','tspan','defs','marker','title']);
-    const okA=/^(viewBox|width|height|x|y|x1|x2|y1|y2|cx|cy|r|rx|ry|d|points|fill|stroke|stroke-width|stroke-dasharray|font-size|font-weight|text-anchor|dominant-baseline|transform|opacity|marker-end|marker-start|markerWidth|markerHeight|refX|refY|orient|id|xmlns)$/;
+    const okA=/^(viewBox|width|height|x|y|x1|x2|y1|y2|cx|cy|r|rx|ry|d|points|fill|stroke|stroke-width|stroke-dasharray|font-size|font-weight|font-family|font-style|fill-opacity|stroke-opacity|stroke-linecap|stroke-linejoin|text-anchor|dominant-baseline|transform|opacity|marker-end|marker-start|markerWidth|markerHeight|refX|refY|orient|id|xmlns)$/;
     const walk=el=>{[...el.children].forEach(c=>{if(!okT.has(c.nodeName)){c.remove();return}[...c.attributes].forEach(a=>{if(!okA.test(a.name)||/url\((?!#)|javascript/i.test(a.value))c.removeAttribute(a.name)});walk(c)});};
     [...root.attributes].forEach(a=>{if(!okA.test(a.name))root.removeAttribute(a.name)});walk(root);
     root.setAttribute('style','width:100%;height:auto;max-height:260px;color:var(--ink)');
@@ -308,7 +317,7 @@ function svgClean(src){
 const blkSys=()=>`Du bist ein exzellenter Privatlehrer. ${prof()}
 Stil: klar, konkret, gründlich genug, dass er es wirklich versteht, aber ohne Füllwörter. Erst verständlich erklären, IMMER mit konkretem Beispiel, wenn irgend möglich mit Skizze (er lernt besser mit Bildern), dann üben. Keine Floskeln. Formeln als Klartext mit Unicode (x², √, ·, ≤, →, Vektoren als u⃗), KEIN LaTeX. Antworte ausschließlich mit gültigem JSON auf Deutsch.`;
 const fmt=(w,z)=>BLKFMT.replace('WORTZAHL',`max. ${w} Wörter`).replace('ZEIT',z);
-const BLKFMT=`{"titel":"...","erklaerung":"WORTZAHL","beispiel":"immer ein konkretes Beispiel, bei Mathe/Physik vollständig durchgerechnet","schritte":["Vorgehen bzw. Ursache-Wirkungs-Kette in 3-7 Schritten"],"svg":"wenn irgend möglich eine Skizze: einfaches <svg viewBox='0 0 320 220' xmlns='http://www.w3.org/2000/svg'> mit line, rect, path, circle, polygon und text-Beschriftungen (gut lesbar, font-size 12-14; im SVG-Text keine Kombinationszeichen wie u⃗, sondern z. B. \"u1\" oder \"Vektor u\"), sonst leerer String","aufgabe":"EINE Übung, in ZEIT lösbar, ohne Lösung","tipp":"Denkanstoß ohne Lösung","kriterien":"woran eine sehr gute Antwort erkennbar ist, inkl. vollständiger richtiger Lösung"}`;
+const BLKFMT=`{"titel":"...","erklaerung":"WORTZAHL","beispiel":"immer ein konkretes Beispiel, bei Mathe/Physik vollständig durchgerechnet","schritte":["Vorgehen bzw. Ursache-Wirkungs-Kette in 3-7 Schritten"],"svg":"wenn irgend möglich eine schöne, klare Skizze wie in einem guten Schulbuch: <svg viewBox='0 0 320 220' xmlns='http://www.w3.org/2000/svg'> mit line, rect (rx für runde Ecken), path, circle, polygon, Pfeilspitzen über marker, dezentem Koordinatensystem wenn passend, Farben #007aff (blau), #ff9500 (orange), #34c759 (grün), #ff3b30 (rot), #af52de (lila), halbtransparente Flächen (opacity 0.15-0.3), Linienstärke 2-3, und text-Beschriftungen (font-size 12-14, nicht überlappend; im SVG-Text keine Kombinationszeichen wie u⃗, sondern z. B. \"u1\" oder \"Vektor u\"), sonst leerer String","aufgabe":"EINE Übung, in ZEIT lösbar, ohne Lösung","tipp":"Denkanstoß ohne Lösung","kriterien":"woran eine sehr gute Antwort erkennbar ist, inkl. vollständiger richtiger Lösung"}`;
 async function genBlock(k,wdh){
   const C=S.curr,tr=C.tries[k]||0,okc=C.ok[k]||0,last=C.last[k]||'';
   let user,thema='',idx=C[k]??0;
@@ -418,7 +427,8 @@ async function grade(i){
 ${prof()}
 Antworte ausschließlich mit gültigem JSON auf Deutsch.`;
   const known=Object.keys(S.err).slice(-60).join('; ')||'keine';
-  const user=`Kategorie: ${CATS[t.kat].n} (Stufe ${lvl(t.kat).toFixed(1)}/5)\nAufgabe: ${t.aufgabe}\n${t.wort?`Wort: ${t.wort}\nKorrekte Bedeutung: ${t.bedeutung}\n`:''}${t.tech?`Geübte Technik: ${S.tech[t.tech]?.titel}: ${S.tech[t.tech]?.kern}\n`:''}${t.err?`Diese Aufgabe trainiert gezielt den Fehler "${t.err}". Nenne ihn in fehlertypen nur, wenn er wieder auftritt.\n`:''}${t.transfer?`Versteckt nützliche, früher gelernte Technik: "${t.transfer}". Bewerte mit, ob er sie erkannt oder genutzt hat, und erwähne es.\n`:''}${t.blitz?'Unter Zeitdruck geschrieben (45 Sekunden): Bewerte Reaktionsqualität und Wirkung, nicht Länge oder Ausführlichkeit.\n':''}${t.spoken?'Die Antwort wurde per Diktat GESPROCHEN: Bewerte sie als gesprochene Sprache (Struktur, Füllwörter, Klarheit, Wirkung), ignoriere Zeichensetzung und Groß-/Kleinschreibung.\n':''}${['logik','praxis','wissen','mathe','physik'].includes(t.kat)?'Rechne bzw. leite die Lösung zuerst selbst vollständig und sorgfältig her (Einheiten, Zwischenschritte), bevor du bewertest. Bewerte erst danach.\n':''}${t.ueb?`Er hat ${t.tipN||0} von 3 Tipps genutzt${t.showSol?' und die Lösung vor der Abgabe angesehen (dann höchstens 4 Punkte)':''}. Bewerte jede Teilaufgabe einzeln und nenne im Fazit, welche Teilaufgaben richtig waren.\n`:''}Bewertungskriterien: ${t.kriterien}\n\nAntwort:\n"""${t.ans}"""\n\nBereits bekannte Fehlertypen (gleiche Bezeichnung wiederverwenden, wenn passend): ${known}\n\nFormat:\n{"punkte":ganze Zahl 0-10,"fazit":"ein Satz","gut":"was wirklich gut war","besser":"konkret, was fehlt oder falsch ist und wie es besser geht","profi":"was ein Profi zusätzlich gesehen oder gemacht hätte","fehler":["falsch → richtig"],"fehlertypen":["kurze, stabile Bezeichnung jedes Fehlers, der wiederkehren kann, z. B. 'Komma vor Nebensatz', 'Grenzfälle nicht geprüft', 'Bedürfnis des Gegenübers ignoriert', 'zu lang statt auf den Punkt'"],"muster":"eine starke Beispielantwort bzw. die Lösung mit Weg"}`;
+  const user=`Kategorie: ${CATS[t.kat].n} (Stufe ${lvl(t.kat).toFixed(1)}/5)\nAufgabe: ${t.aufgabe}\n${t.wort?`Wort: ${t.wort}\nKorrekte Bedeutung: ${t.bedeutung}\n`:''}${t.tech?`Geübte Technik: ${S.tech[t.tech]?.titel}: ${S.tech[t.tech]?.kern}\n`:''}${t.err?`Diese Aufgabe trainiert gezielt den Fehler "${t.err}". Nenne ihn in fehlertypen nur, wenn er wieder auftritt.\n`:''}${t.transfer?`Versteckt nützliche, früher gelernte Technik: "${t.transfer}". Bewerte mit, ob er sie erkannt oder genutzt hat, und erwähne es.\n`:''}${t.blitz?'Unter Zeitdruck geschrieben (45 Sekunden): Bewerte Reaktionsqualität und Wirkung, nicht Länge oder Ausführlichkeit.\n':''}${t.spoken?'Die Antwort wurde per Diktat GESPROCHEN: Bewerte sie als gesprochene Sprache (Struktur, Füllwörter, Klarheit, Wirkung), ignoriere Zeichensetzung und Groß-/Kleinschreibung.\n':''}${['logik','praxis','wissen','mathe','physik'].includes(t.kat)?'Rechne bzw. leite die Lösung zuerst selbst vollständig und sorgfältig her (Einheiten, Zwischenschritte), bevor du bewertest. Bewerte erst danach.\n':''}${t.ueb?`Er hat ${t.tipN||0} von 3 Tipps genutzt${t.showSol?' und die Lösung vor der Abgabe angesehen (dann höchstens 4 Punkte)':''}. Bewerte jede Teilaufgabe einzeln und nenne im Fazit, welche Teilaufgaben richtig waren.\n`:''}Bewertungskriterien: ${t.kriterien}\n\nAntwort:\n"""${t.ans}"""\n\nBereits bekannte Fehlertypen (gleiche Bezeichnung wiederverwenden, wenn passend): ${known}\n\nFormat:\n{"punkte":ganze Zahl 0-10,"fazit":"ein Satz","gut":"was wirklich gut war","besser":"konkret, was fehlt oder falsch ist und wie es besser geht","profi":"was ein Profi zusätzlich gesehen oder gemacht hätte","fehler":["falsch → richtig"],"fehlertypen":["kurze, stabile Bezeichnung jedes Fehlers, der wiederkehren kann, z. B. 'Komma vor Nebensatz', 'Grenzfälle nicht geprüft', 'Bedürfnis des Gegenübers ignoriert', 'zu lang statt auf den Punkt'"],"fehlerstelle":"wo genau sein ERSTER Fehler passiert (Schritt/Zeile) und warum er falsch ist, 1-2 Sätze; leer wenn alles richtig","korrektur":"SEINE Antwort, möglichst wörtlich übernommen, nur an den falschen Stellen korrigiert. Jede Korrektur genau so markieren: [[falsch→richtig]]. Behalte seinen Lösungsweg und seine Reihenfolge bei. Fehlt etwas, ergänze es am passenden Ort als [[→Ergänzung]]. Ist sein Ansatz grundsätzlich falsch, übernimm seine richtigen Schritte und führe ab dem ersten falschen Schritt mit [[…→…]] richtig weiter.","muster":"nur zusätzlich: eine kurze Musterlösung"}
+WICHTIG: Die Korrektur baut auf SEINER Antwort auf, nicht auf einem eigenen, anderen Lösungsweg.`;
   const g=await ai(sys,user);
   g.punkte=Math.max(0,Math.min(10,Math.round(+g.punkte||0)));
   const first=!t.grade;if(first)t.first=g.punkte;t.grade=g;
@@ -722,12 +732,12 @@ function uebCard(t,i){
   ${t.svg?`<div class="svgbox">${t.svg}</div>`:''}
   <div class="task">${esc(t.aufgabe)}</div>
   ${(t.tipps||[]).slice(0,n).map((x,j)=>`<div class="hint"><b>Tipp ${j+1}:</b> ${esc(x)}</div>`).join('')}
-  ${t.showSol||g?`<details ${t.showSol&&!g?'open':''} style="margin-top:8px"><summary>Lösung</summary><div class="txt">${esc(t.loesung)}</div></details>`:''}
+  ${t.showSol||g?`<details ${t.showSol&&!g?'open':''} style="margin-top:8px"><summary>${g?'Zusätzlich: komplette Musterlösung':'Lösung'}</summary><div class="txt">${esc(t.loesung)}</div></details>`:''}
   <textarea id="a${i}" data-i="${i}" style="min-height:140px;margin-top:10px" placeholder="Deine Lösung mit Rechenweg, Teilaufgabe für Teilaufgabe …">${esc(t.ans)}</textarea>
   <div class="row">${!g&&n<(t.tipps||[]).length?`<button data-a="utip" data-i="${i}">Tipp ${n+1} von ${(t.tipps||[]).length}</button>`:''}${!g&&!t.showSol&&n>=(t.tipps||[]).length?`<button data-a="usol" data-i="${i}">Lösung zeigen</button>`:''}<button data-a="ask" data-i="${i}">Coach fragen</button>
   <button class="p" data-a="grade" data-i="${i}" ${b?'disabled':''}>${b?'<span class="spin"></span>KI prüft':g?'Nochmal prüfen':'Abgeben'}</button></div>
   <div class="err" id="e${i}"></div>
-  ${g?`<div class="fb"><div class="score"><b style="color:${col}">${g.punkte}/10</b><span>${esc(g.fazit)}</span></div>${g.besser?`<h3>Besser machen</h3><div class="txt">${esc(g.besser)}</div>`:''}</div>`:''}
+  ${g?`<div class="fb"><div class="score"><b style="color:${col}">${g.punkte}/10</b><span>${esc(g.fazit)}</span></div>${fixBox(g)}${g.besser?`<h3>Besser machen</h3><div class="txt">${esc(g.besser)}</div>`:''}</div>`:''}
   </div>`;
 }
 function blockCard(t,i){
@@ -752,9 +762,10 @@ function blockCard(t,i){
   <button class="p" data-a="grade" data-i="${i}" ${b||bk?'disabled':''}>${b?'<span class="spin"></span>KI prüft':g?'Nochmal prüfen':'Abgeben'}</button></div>
   <div class="err" id="e${i}"></div>
   ${g?`<div class="fb"><div class="score"><b style="color:${col}">${g.punkte}/10</b><span>${esc(g.fazit)}</span></div>
+  ${fixBox(g)}
   ${g.besser?`<h3>Besser machen</h3><div class="txt">${esc(g.besser)}</div>`:''}
-  ${g.fehler?.length?`<h3>Sprache</h3>${li(g.fehler)}`:''}
-  <details><summary>Lösung</summary><div class="txt">${esc(g.muster)}</div></details>
+  ${g.fehler?.length&&!g.korrektur?`<h3>Sprache</h3>${li(g.fehler)}`:''}
+  <details><summary>Zusätzlich: Musterlösung</summary><div class="txt">${esc(g.muster)}</div></details>
   ${t.first!=null&&t.first!==g.punkte?`<p class="okm">Erster Versuch ${t.first}/10 → jetzt ${g.punkte}/10</p>`:''}
   <p class="mut">${(k==='mathe'||k==='physik')&&!t.wdh?(t.first>=8?'Gut gelöst. Nach dem zweiten guten Ergebnis geht es zum nächsten Thema.':t.first<5?'Morgen wird das Thema anders erklärt.':'Morgen kommt das Thema nochmal mit neuer Aufgabe.'):''}</p></div>`:''}
   </div>`;
@@ -778,6 +789,7 @@ function card(t,i){
   <div class="err" id="e${i}"></div>
   ${g?`<div class="fb"><div class="score"><b style="color:${col}">${g.punkte}/10</b><span>${esc(g.fazit)}</span></div>
   ${g.gut?`<h3>Gut</h3><div class="txt">${esc(g.gut)}</div>`:''}
+  ${fixBox(g)}
   ${g.besser?`<h3>Besser machen</h3><div class="txt">${esc(g.besser)}</div>`:''}
   ${g.profi?`<h3>Profi-Niveau</h3><div class="txt">${esc(g.profi)}</div>`:''}
   ${g.fehler?.length?`<h3>Sprache</h3>${li(g.fehler)}`:''}
