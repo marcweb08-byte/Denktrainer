@@ -109,6 +109,8 @@ body.locked nav,body.locked .gear{display:none}
 .mcq button.right{background:color-mix(in srgb,var(--ok) 18%,transparent);color:var(--ok);font-weight:600}.mcq button.wrong{background:color-mix(in srgb,var(--bad) 16%,transparent);color:var(--bad)}.mcq button.dim{opacity:.5}.mcq button:disabled{opacity:1}.mcq button.dim:disabled{opacity:.5}
 .stepck{display:grid;gap:6px}.stepck>div{display:grid;grid-template-columns:24px 1fr;gap:8px;align-items:start;background:var(--card2);border-radius:12px;padding:8px 10px}
 .stepck span{font-weight:800}.sok span{color:var(--ok)}.sbad span{color:var(--bad)}.sbad{box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--bad) 40%,transparent)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.chips button{min-height:34px;padding:0 12px;font-size:14px;border-radius:999px;font-weight:500;color:var(--ink)}.chips button.on{background:var(--acc);color:#fff}
+.fbq{margin-top:8px}.warm{border-top:.5px solid var(--line);padding:10px 0}
 .better{background:color-mix(in srgb,var(--c-physik) 14%,transparent);border-radius:14px;padding:10px 14px;margin-top:12px}
 .b-wort{--c:var(--c-wort)}.b-awissen{--c:var(--c-wissen)}.b-mathe,.b-mueb{--c:var(--c-mathe)}.b-physik,.b-pueb{--c:var(--c-physik)}.b-argument{--c:var(--c-argument)}.b-deduktion{--c:var(--c-deduktion)}
 </style>
@@ -220,7 +222,7 @@ function streakInfo(){const days=new Set(S.res.map(r=>r.d));let n=0,d=today(),fr
   return{n,freeze:used.length,today:days.has(today())}}
 const li=a=>Array.isArray(a)&&a.length?`<ul>${a.map(x=>`<li>${esc(typeof x==='object'?Object.values(x).join(' · '):x)}</li>`).join('')}</ul>`:'';
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
-let openI=null;let view=locked?'lock':'heute',busy={},coachMode='frage';
+let openI=null;const openW={};let view=locked?'lock':'heute',busy={},coachMode='frage';
 let canStore=true;try{localStorage.setItem('dt_t','1');localStorage.removeItem('dt_t')}catch(e){canStore=false}
 const storeWarn=()=>canStore?'':`<div class="card" style="border-color:var(--bad)"><b style="color:var(--bad)">Speichern ist blockiert.</b><p>Dein Browser lässt die App nichts speichern: Key, Lernpfade und Ergebnisse gehen beim Schließen verloren. Ursache: privater Modus oder „Alle Cookies blockieren“ (iPhone-Einstellungen → Apps → Safari). Ausschalten und die App neu öffnen.</p></div>`;
 const topErr=n=>Object.entries(S.err).filter(([,e])=>!e.done).sort((a,b)=>b[1].n/(1+daysBetween(b[1].last,today())/14)-a[1].n/(1+daysBetween(a[1].last,today())/14)).slice(0,n);
@@ -234,7 +236,7 @@ const prof=()=>`Nutzer: ${S.set.name}, ${S.set.about}\nZiele: ${S.goals}${pathCt
 /* ================= KI ================= */
 function fixJ(t){let o='',q=false,e=false;for(const ch of t){if(q){if(e){e=false;o+=ch;continue}if(ch==='\\'){e=true;o+=ch;continue}if(ch==='"'){q=false;o+=ch;continue}if(ch==='\n'){o+='\\n';continue}if(ch==='\r')continue;if(ch==='\t'){o+='\\t';continue}o+=ch}else{if(ch==='"')q=true;o+=ch}}return o.replace(/,\s*([}\]])/g,'$1')}
 function parseJ(c){c=String(c).replace(/<think>[\s\S]*?<\/think>/g,'').replace(/```(json)?/g,'');const ia=c.indexOf('['),io=c.indexOf('{');const arr=ia>=0&&(io<0||ia<io);const a=arr?ia:io,b=arr?c.lastIndexOf(']'):c.lastIndexOf('}');if(a<0||b<a)throw new Error('BADJSON');const t=c.slice(a,b+1);try{return JSON.parse(t)}catch(e){try{return JSON.parse(fixJ(t))}catch(e2){throw new Error('BADJSON')}}}
-const VER='30';
+const VER='31';
 const GMODELS=['gemini-flash-lite-latest','gemini-3.1-flash-lite','gemini-3.5-flash-lite','gemini-2.5-flash-lite','gemini-flash-latest'];
 let lastCall=0;
 const waitVisible=()=>document.hidden?new Promise(r=>{const f=()=>{if(!document.hidden){document.removeEventListener('visibilitychange',f);r()}};document.addEventListener('visibilitychange',f)}):Promise.resolve();
@@ -335,7 +337,18 @@ function svgClean(src){
     return new XMLSerializer().serializeToString(root).replace(/(fill|stroke)="(black|#000|#000000)"/g,'$1="currentColor"');
   }catch(e){return ''}
 }
+const HELPN={bild:'Skizze',beispiel:'Beispiel',schritte:'Schritte',erklaerung:'Erklärung',check:'Kurz-Check'};
+function lernCtx(){const L=S.lern||{};const h=Object.entries(L.help||{}).filter(([,n])=>n>0).sort((a,b)=>b[1]-a[1]);
+  const df=Object.entries(L.diff||{}).map(([k,v])=>v>=2?`${BLKN[k]||k}: zuletzt oft zu leicht, mach es schwerer`:v<=-2?`${BLKN[k]||k}: zuletzt oft zu schwer, mach es zugänglicher und erklär kleinschrittiger`:'').filter(Boolean);
+  return (h.length?`Seine eigene Rückmeldung, was ihm am meisten hilft: ${h.map(([k,n])=>`${HELPN[k]} (${n}×)`).join(', ')}. Gewichte deine Erklärung entsprechend.\n`:'')+(df.length?`Schwierigkeit laut seiner Rückmeldung: ${df.join('; ')}.\n`:'')}
 const blkSys=()=>`Du bist ein exzellenter Privatlehrer. ${prof()}
+Lernprinzipien aus der Lernforschung, halte dich daran:
+1. Dual Coding: Wort und Bild zusammen. Eine Skizze, die genau das Erklärte zeigt, mit Beschriftung.
+2. Konkrete Beispiele: mindestens ein konkretes, gern zwei unterschiedliche, damit er das Prinzip statt der Oberfläche erkennt.
+3. Elaboration: Erkläre das WARUM und verknüpfe mit dem, was er schon kann (Technik, Ju-Jutsu, Programmieren, Maschinenbau).
+4. Abrufen statt Wiedererkennen: Die Übung verlangt eigenes Formulieren, Rechnen oder Erklären.
+5. Wünschenswerte Schwierigkeit: Die Übung soll fordern, aber mit der Erklärung lösbar sein.
+${lernCtx()}
 Stil: klar, konkret, gründlich genug, dass er es wirklich versteht, aber ohne Füllwörter. Erst verständlich erklären, IMMER mit konkretem Beispiel, wenn irgend möglich mit Skizze (er lernt besser mit Bildern), dann üben. Keine Floskeln. Formeln als Klartext mit Unicode (x², √, ·, ≤, →, Vektoren als u⃗), KEIN LaTeX. Antworte ausschließlich mit gültigem JSON auf Deutsch.`;
 const fmt=(w,z)=>BLKFMT.replace('WORTZAHL',`max. ${w} Wörter`).replace('ZEIT',z);
 const BLKFMT=`{"titel":"...","erklaerung":"WORTZAHL","beispiel":"immer ein konkretes Beispiel, bei Mathe/Physik vollständig durchgerechnet","schritte":["Vorgehen bzw. Ursache-Wirkungs-Kette in 3-7 Schritten"],"svg":"wenn irgend möglich eine schöne, klare Skizze wie in einem guten Schulbuch: <svg viewBox='0 0 320 220' xmlns='http://www.w3.org/2000/svg'> mit line, rect (rx für runde Ecken), path, circle, polygon, Pfeilspitzen über marker, dezentem Koordinatensystem wenn passend, Farben #007aff (blau), #ff9500 (orange), #34c759 (grün), #ff3b30 (rot), #af52de (lila), halbtransparente Flächen (opacity 0.15-0.3), Linienstärke 2-3, und text-Beschriftungen (font-size 12-14, nicht überlappend; im SVG-Text keine Kombinationszeichen wie u⃗, sondern z. B. \"u1\" oder \"Vektor u\"), sonst leerer String","check":{"frage":"eine kurze Verständnisfrage zur Erklärung (nicht die Übung)","optionen":["3-4 kurze Antwortmöglichkeiten, plausible Fehlvorstellungen als falsche Optionen"],"richtig":0,"warum":"1 Satz, warum die richtige stimmt"},"aufgabe":"EINE Übung, in ZEIT lösbar, ohne Lösung","tipp":"Denkanstoß ohne Lösung","kriterien":"woran eine sehr gute Antwort erkennbar ist, inkl. vollständiger richtiger Lösung"}`;
@@ -363,7 +376,9 @@ Zeit für diesen Block: ca. 3 Minuten. Ziel: wirklich verstehen, WARUM es so ist
     const base=k==='mueb'?'mathe':'physik',L=k==='mueb'?MATHE:PHYSIK,cur=S.curr[base]||0;
     const pool=cur>0?[...Array(cur).keys()]:[0];const recent=pool.slice(-6);idx=(Math.random()<.7?recent:pool)[Math.floor(Math.random()*(Math.random()<.7?recent:pool).length)]??0;
     idx=Math.min(idx,L.length-1);thema=L[idx];
-    user=`Richtige ${k==='mueb'?'Mathe':'Physik'}-Übungsaufgabe zum schon gelernten Thema "${thema}", wie in einer Abi-Klausur bzw. bei Uni-Themen wie in einer Uni-Klausur. Bearbeitungszeit ca. 10 Minuten: mit Sachkontext und 3-4 Teilaufgaben a), b), c) … von leicht nach schwer. Nutze, wo sinnvoll, auch frühere Themen mit. Eine Skizze als SVG, wenn sie zur Aufgabe gehört (Graph, Körper, Aufbau, Schaltung).
+    const mix=pool.length>2&&Math.random()<.4?L[pool.filter(j=>j!==idx)[Math.floor(Math.random()*(pool.length-1))]]:'';
+    const dk=(S.lern?.diff||{})[k]||0;
+    user=`${mix?`Interleaving: Kombiniere das Thema mit dem früher gelernten Thema "${mix}", sodass er erkennen muss, welche Methode wo passt. `:''}${dk>=2?'Er fand die letzten Übungen zu leicht: anspruchsvoller. ':dk<=-2?'Er fand die letzten Übungen zu schwer: etwas zugänglicher, mehr Zwischenschritte in den Teilaufgaben. ':''}Richtige ${k==='mueb'?'Mathe':'Physik'}-Übungsaufgabe zum schon gelernten Thema "${thema}", wie in einer Abi-Klausur bzw. bei Uni-Themen wie in einer Uni-Klausur. Bearbeitungszeit ca. 10 Minuten: mit Sachkontext und 3-4 Teilaufgaben a), b), c) … von leicht nach schwer. Nutze, wo sinnvoll, auch frühere Themen mit. Eine Skizze als SVG, wenn sie zur Aufgabe gehört (Graph, Körper, Aufbau, Schaltung).
 Dazu genau 3 gestufte Tipps für den Fall, dass er nicht weiterkommt: Tipp 1 nur ein Denkanstoß, Tipp 2 der Ansatz, Tipp 3 der Lösungsweg ohne Endergebnis. Und die vollständige Lösung mit Rechenweg zu jeder Teilaufgabe.
 Format: {"titel":"kurzer Titel","aufgabe":"vollständige Aufgabe mit a), b), c) … (Zeilenumbrüche)","svg":"optional","tipps":["Tipp 1","Tipp 2","Tipp 3"],"loesung":"vollständige Lösung je Teilaufgabe","kriterien":"Bewertung je Teilaufgabe inkl. richtiger Ergebnisse"}`;
     let b=await ai(blkSys(),user);if(Array.isArray(b))b=b[0]||{};
@@ -384,6 +399,7 @@ Format: {"titel":"kurzer Titel","aufgabe":"vollständige Aufgabe mit a), b), c) 
   return{kat:k,blk:1,titel:b.titel||thema,thema,idx,wdh:!!wdh,erklaerung:b.erklaerung,beispiel:b.beispiel,schritte:Array.isArray(b.schritte)?b.schritte:[],svg:svgClean(b.svg),wissen:b.wissen||'',check:(b.check&&Array.isArray(b.check.optionen)&&b.check.optionen.length>1)?{...b.check,richtig:Math.max(0,Math.min(b.check.optionen.length-1,+b.check.richtig||0))}:null,aufgabe:b.aufgabe,tipp:b.tipp,kriterien:b.kriterien,ans:'',grade:null,showTip:false,...(k==='wort'?{wort:b.titel,bedeutung:b.erklaerung+(b.beispiel?'\n'+b.beispiel:'')}:{})};
 }
 async function makeLern(){
+  if(S.lern?.diff&&!S.days[today()])for(const k in S.lern.diff)S.lern.diff[k]=Math.trunc(S.lern.diff[k]*0.8*10)/10;
   const t=today(),K=progK,ks=BLK.filter(k=>S.set.blk[k]!==false),wdh=new Date().getDay()===0;
   let D=S.days[t];if(!D||D.type!=='lern'){D=S.days[t]={type:'lern',tasks:[],want:ks.length}}
   D.want=ks.length;save();
@@ -588,6 +604,7 @@ Letzte Bewertungen:\n${fb||'keine'}
 Fehlermuster: ${topErr(10).map(([k,e])=>k+' '+e.n+'×').join('; ')||'keine'}
 Lernsitzungen:\n${tut}
 Praxis-Missionen:\n${mis}
+Seine eigene Rückmeldung zum Lernen: ${lernCtx()||'noch keine'}
 
 Format:
 {"ueber":"wer er ist und was er will, 2-3 Sätze","lernstil":{"wirkt":["was bei ihm nachweislich gut funktioniert"],"wirkt_nicht":["was nicht funktioniert"],"erklaeren":"wie man ihm am besten etwas erklärt, 1 Satz"},"bereiche":[{"kat":"bereich-id","niveau":1-5,"trend":"steigend|gleich|fallend|neu","staerke":"kurz","schwaeche":"kurz"}],"muster":["wiederkehrende Denk- oder Ausdrucksmuster"],"fortschritt":"was sich seit Beginn verbessert hat, 1-2 Sätze","naechste":["die 3 Dinge, die ihm jetzt den größten Fortschritt bringen"]}`;
@@ -733,7 +750,7 @@ function vHeute(){
     }
     const R0=34,C0=2*Math.PI*R0,frac=tot?done/tot:0,st=streakInfo();
     const icon=k=>({wort:'Aa',awissen:'i',mathe:'∑',mueb:'∑',physik:'⚡︎',pueb:'⚡︎',argument:'❝',deduktion:'◎'}[k]||'•');
-    return cyc()+inc+miniCard()+`<div class="card today"><div class="ring"><svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="${R0}" class="rbg"/><circle cx="40" cy="40" r="${R0}" class="rfg" stroke-dasharray="${C0}" stroke-dashoffset="${C0*(1-frac)}" transform="rotate(-90 40 40)"/></svg><b>${done}/${tot}</b></div>
+    return cyc()+inc+miniCard()+warmCard()+`<div class="card today"><div class="ring"><svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="${R0}" class="rbg"/><circle cx="40" cy="40" r="${R0}" class="rfg" stroke-dasharray="${C0}" stroke-dashoffset="${C0*(1-frac)}" transform="rotate(-90 40 40)"/></svg><b>${done}/${tot}</b></div>
       <div><h2 style="margin:0">${done>=tot&&tot?'Alles geschafft':'Dein Tagesziel'}</h2><p class="mut" style="margin:2px 0 0">${pts} Punkte heute${st.n?` · ${st.n} Tage in Folge`:''}${st.freeze?' · 1 Ausweich-Tag genutzt':''}</p></div></div>
       <div class="card list">${d.tasks.map((t,i)=>`<button class="lrow b-${t.kat}" data-a="open" data-i="${i}"><span class="lic">${icon(t.kat)}</span><span class="ltx"><b>${esc(BLKN[t.kat]||CATS[t.kat]?.n)}</b><span>${esc(t.titel||'')}</span></span><span class="lst">${t.grade?`<i class="${t.grade.punkte>=8?'g':t.grade.punkte>=5?'m':'b'}">${t.grade.punkte}</i>`:`${BMIN[t.kat]||2} Min.`}</span></button>`).join('')}</div>`+
       (done<tot&&d.tasks.length?`<div class="row" style="margin-bottom:14px"><button class="p" data-a="open" data-i="${Math.max(0,d.tasks.findIndex(x=>!x.grade))}">${done?'Weiterlernen':'Los geht’s'}</button></div>`:'')+fin+backup;
@@ -758,6 +775,18 @@ function lessonCard(L,open){
   <h3>Kontern / Anwenden</h3><div class="txt">${esc(L.kontern)}</div>
   <h3>Was die meisten nicht wissen</h3><div class="txt">${esc(L.profi)}</div>${L.quelle?`<h3>Quelle & Evidenz</h3><div class="txt">${esc(L.quelle)}${L.evidenz?'\nBeleglage: '+esc(L.evidenz):''}</div>`:''}</details></div>`;
 }
+function warmCard(){
+  const due=Object.entries(S.tech).filter(([id,x])=>x.mod==='blk'&&x.due<=today()&&x.d<today()&&!x.warmed?.includes(today())).slice(0,2);
+  if(!due.length)return '';
+  return `<div class="card blk" style="--c:var(--c-wissen)"><span class="chip">Aufwärmen · 1 Min.</span><h2 style="margin-top:8px">Was weißt du noch?</h2><p class="mut">Erst aus dem Kopf beantworten, dann aufdecken. Aktives Erinnern festigt am stärksten.</p>
+  ${due.map(([id,x])=>`<div class="warm"><b>${esc(x.titel)}</b><div class="mut">Erklär es dir selbst in 1-2 Sätzen.</div>${openW[id]?`<div class="ex" style="margin-top:6px">${esc(x.kern)}${x.kontern?`\n\nVorgehen: ${esc(x.kontern)}`:''}</div><div class="chips">${[['nein','Wusste ich nicht'],['teils','Teilweise'],['ja','Wusste ich']].map(([v,n])=>`<button data-a="warm" data-id="${esc(id)}" data-v="${v}">${n}</button>`).join('')}</div>`:`<div class="row"><button data-a="wopen" data-id="${esc(id)}">Aufdecken</button></div>`}</div>`).join('')}</div>`;
+}
+function fbChips(t,i){
+  const lesson=!t.ueb&&t.kat!=='wort';
+  return `<div class="fbq"><h3>Deine Rückmeldung</h3>
+  <div class="chips">${['leicht','passt','schwer'].map(v=>`<button data-a="fbd" data-i="${i}" data-v="${v}" class="${t.fbd===v?'on':''}">${{leicht:'Zu leicht',passt:'Passt',schwer:'Zu schwer'}[v]}</button>`).join('')}</div>
+  ${lesson?`<div class="mut" style="margin-top:8px">Was hat dir am meisten geholfen?</div><div class="chips">${Object.entries(HELPN).filter(([h])=>h!=='check'||t.check).map(([h,n])=>`<button data-a="fbh" data-i="${i}" data-v="${h}" class="${(t.fbh||[]).includes(h)?'on':''}">${n}</button>`).join('')}</div>`:''}</div>`;
+}
 function uebCard(t,i){
   const g=t.grade,b=busy['g'+i];const col=g?(g.punkte>=8?'var(--ok)':g.punkte>=5?'var(--mid)':'var(--bad)'):'';const n=t.tipN||0;
   return `<div class="card blk b-${t.kat} ${g?'done':''}" id="c${i}">
@@ -771,7 +800,7 @@ function uebCard(t,i){
   <div class="row">${!g&&n<(t.tipps||[]).length?`<button data-a="utip" data-i="${i}">Tipp ${n+1} von ${(t.tipps||[]).length}</button>`:''}${!g&&!t.showSol&&n>=(t.tipps||[]).length?`<button data-a="usol" data-i="${i}">Lösung zeigen</button>`:''}<button data-a="ask" data-i="${i}">Coach fragen</button>
   <button class="p" data-a="grade" data-i="${i}" ${b?'disabled':''}>${b?'<span class="spin"></span>KI prüft':g?'Nochmal prüfen':'Abgeben'}</button></div>
   <div class="err" id="e${i}"></div>
-  ${g?`<div class="fb"><div class="score"><b style="color:${col}">${g.punkte}/10</b><span>${esc(g.fazit)}</span></div>${fixBox(g)}${g.besser?`<h3>Besser machen</h3><div class="txt">${esc(g.besser)}</div>`:''}</div>`:''}
+  ${g?`<div class="fb"><div class="score"><b style="color:${col}">${g.punkte}/10</b><span>${esc(g.fazit)}</span></div>${fixBox(g)}${g.besser?`<h3>Besser machen</h3><div class="txt">${esc(g.besser)}</div>`:''}${fbChips(t,i)}</div>`:''}
   </div>`;
 }
 function blockCard(t,i){
@@ -802,6 +831,7 @@ function blockCard(t,i){
   ${g.fehler?.length&&!g.korrektur?`<h3>Sprache</h3>${li(g.fehler)}`:''}
   <details><summary>Zusätzlich: Musterlösung</summary><div class="txt">${esc(g.muster)}</div></details>
   ${t.first!=null&&t.first!==g.punkte?`<p class="okm">Erster Versuch ${t.first}/10 → jetzt ${g.punkte}/10</p>`:''}
+  ${fbChips(t,i)}
   <p class="mut">${(k==='mathe'||k==='physik')&&!t.wdh?(t.first>=8?'Gut gelöst. Nach dem zweiten guten Ergebnis geht es zum nächsten Thema.':t.first<5?'Morgen wird das Thema anders erklärt.':'Morgen kommt das Thema nochmal mit neuer Aufgabe.'):''}</p></div>`:''}
   </div>`;
 }
@@ -1079,6 +1109,13 @@ $('v').addEventListener('click',async e=>{
   if(a==='gqdel'){S.goalQ.splice(+b.dataset.j,1);save();render()}
   if(a==='pathdel'){if(!confirm('Lernpfad entfernen? Gelernte Lektionen bleiben.'))return;S.paths.splice(+b.dataset.j,1);save();render()}
   if(a==='prof')await run('prof',updateProfile,'perr');
+  if(a==='wopen'){openW[b.dataset.id]=1;render();return}
+  if(a==='warm'){const x=S.tech[b.dataset.id];if(x){const v=b.dataset.v;x.box=v==='ja'?Math.min(5,(x.box||1)+1):v==='teils'?(x.box||1):1;x.due=addDays(today(),[1,1,3,7,14,30][x.box]);x.warmed=[...(x.warmed||[]),today()].slice(-5);save()}render();return}
+  if(a==='fbd'||a==='fbh'){const t=S.days[today()].tasks[i],v=b.dataset.v;S.lern=S.lern||{help:{},diff:{}};S.lern.help=S.lern.help||{};S.lern.diff=S.lern.diff||{};
+    if(a==='fbd'){const k=t.kat,old=t.fbd,val=x=>x==='leicht'?1:x==='schwer'?-1:0;S.lern.diff[k]=Math.max(-4,Math.min(4,(S.lern.diff[k]||0)-val(old)+val(v)));t.fbd=v;
+      if((k==='mathe'||k==='physik')&&v!=='passt'&&!t.wdh){}}
+    else{t.fbh=t.fbh||[];const on=t.fbh.includes(v);t.fbh=on?t.fbh.filter(x=>x!==v):[...t.fbh,v];S.lern.help[v]=Math.max(0,(S.lern.help[v]||0)+(on?-1:1))}
+    save();render();return}
   if(a==='open'){openI=i;render();scrollTo(0,0);return}
   if(a==='ov'){openI=null;render();scrollTo(0,0);return}
   if(a==='mcq'){const t=S.days[today()].tasks[i];if(t.chk==null){t.chk=+b.dataset.o;save();render();$('c'+i)?.querySelector('.mcq')?.scrollIntoView({block:'nearest'})}return}
