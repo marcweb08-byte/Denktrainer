@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self' https: http:; font-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob: https://upload.wikimedia.org; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self' https: http:; font-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
@@ -111,6 +111,12 @@ body.locked nav,body.locked .gear{display:none}
 .stepck span{font-weight:800}.sok span{color:var(--ok)}.sbad span{color:var(--bad)}.sbad{box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--bad) 40%,transparent)}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.chips button{min-height:34px;padding:0 12px;font-size:14px;border-radius:999px;font-weight:500;color:var(--ink)}.chips button.on{background:var(--acc);color:#fff}
 .fbq{margin-top:8px}.warm{border-top:.5px solid var(--line);padding:10px 0}
+.photo{margin:12px 0;border-radius:16px;overflow:hidden;background:var(--card2)}.photo img{display:block;width:100%;max-height:420px;object-fit:cover}.photo figcaption{font-size:11.5px;color:var(--mut);padding:6px 10px}.photo a{color:var(--acc)}
+.lvl{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center;font-size:13px}.lvl div{height:6px;background:var(--card2);border-radius:3px;overflow:hidden}.lvl i{display:block;height:100%;background:linear-gradient(90deg,#5e5ce6,#0a84ff)}.lvl span{color:var(--mut)}
+.badges{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.badge{background:var(--card2);border-radius:14px;padding:10px;text-align:center;opacity:.45}.badge.ok{opacity:1;background:color-mix(in srgb,#ffcc00 18%,var(--card2))}.badge span{display:block;font-size:22px;color:#ff9500}.badge b{display:block;font-size:13px}.badge small{font-size:11px;color:var(--mut)}
+.toast{position:fixed;left:50%;top:calc(14px + env(safe-area-inset-top));transform:translate(-50%,-30px);opacity:0;z-index:20;background:var(--ink);color:var(--card);padding:10px 18px;border-radius:999px;font-weight:600;box-shadow:0 8px 24px rgba(0,0,0,.25);transition:transform .35s,opacity .35s;max-width:90vw;text-align:center}.toast.on{transform:translate(-50%,0);opacity:1}
+.confetti{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:19}
+
 .better{background:color-mix(in srgb,var(--c-physik) 14%,transparent);border-radius:14px;padding:10px 14px;margin-top:12px}
 .b-wort{--c:var(--c-wort)}.b-awissen{--c:var(--c-wissen)}.b-mathe,.b-mueb{--c:var(--c-mathe)}.b-physik,.b-pueb{--c:var(--c-physik)}.b-argument{--c:var(--c-argument)}.b-deduktion{--c:var(--c-deduktion)}
 </style>
@@ -217,6 +223,14 @@ const corr=s=>esc(s).replace(/\[\[([^\]]*?)→([^\]]*?)\]\]/g,(m,a,b)=>`${a.trim
 const stepBox=g=>Array.isArray(g?.schritte_check)&&g.schritte_check.length>1?`<h3>Deine Schritte</h3><div class="stepck">${g.schritte_check.map(x=>`<div class="${x.ok?'sok':'sbad'}"><span>${x.ok?'✓':'✗'}</span><div>${esc(x.text)}${!x.ok&&x.hinweis?`<div class="mut">${esc(x.hinweis)}</div>`:''}</div></div>`).join('')}</div>`:'';
 const betterBox=g=>g?.besserer_weg&&String(g.besserer_weg).trim().length>5?`<div class="better"><b>Noch besser:</b> ${esc(g.besserer_weg)}</div>`:'';
 const fixBox=g=>stepBox(g)+(g&&(g.korrektur||g.fehlerstelle)?`${g.fehlerstelle?`<div class="hint"><b>Hier liegt der Fehler:</b> ${esc(g.fehlerstelle)}</div>`:''}${g.korrektur?`<h3>Deine Lösung, korrigiert</h3><div class="txt corr">${corr(g.korrektur)}</div>`:''}`:'')+betterBox(g);
+const xpOf=()=>S.res.reduce((a,r)=>a+(+r.score||0)*10,0);
+const lvlOf=xp=>Math.floor(Math.sqrt(xp/120))+1;const lvlXp=l=>120*(l-1)*(l-1);
+function badges(){const st=streakInfo(),n=S.res.length,C=S.curr||{};const perfect=S.res.some(r=>r.score===10);
+  return[['Erster Schritt','1 Aufgabe gelöst',n>=1],['Dranbleiber','3 Tage in Folge',st.n>=3],['Eine Woche','7 Tage in Folge',st.n>=7],['Gewohnheit','30 Tage in Folge',st.n>=30],['Fleißig','50 Aufgaben',n>=50],['Hundert','100 Aufgaben',n>=100],['Perfekt','eine 10/10',perfect],['Wortschatz','10 neue Wörter',S.words.length>=10],['Mathe-Fundament','5 Mathe-Themen gemeistert',(C.mathe||0)>=5],['Physik-Fundament','5 Physik-Themen gemeistert',(C.physik||0)>=5],['Sherlock','Foto-Deduktion ohne Hinweise freigeschaltet',S.dedMode==='ohne'],['Abi-Mathe','alle Abi-Mathe-Themen',(C.mathe||0)>=MATHE_ABI.length]]}
+function confetti(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const c=document.createElement('canvas');c.className='confetti';document.body.appendChild(c);const W=c.width=innerWidth*devicePixelRatio,H=c.height=innerHeight*devicePixelRatio,x=c.getContext('2d');
+  const cols=['#007aff','#ff9500','#34c759','#ff3b30','#af52de','#ffcc00'];const P=Array.from({length:140},()=>({x:W/2+(Math.random()-.5)*W*.3,y:H*.35,vx:(Math.random()-.5)*14*devicePixelRatio,vy:(-Math.random()*16-6)*devicePixelRatio,r:(4+Math.random()*5)*devicePixelRatio,c:cols[Math.floor(Math.random()*cols.length)],a:Math.random()*6}));
+  let t=0;const step=()=>{x.clearRect(0,0,W,H);P.forEach(p=>{p.vy+=.45*devicePixelRatio;p.x+=p.vx;p.y+=p.vy;p.a+=.15;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.c;x.fillRect(-p.r,-p.r/2,p.r*2,p.r);x.restore()});if(++t<110)requestAnimationFrame(step);else c.remove()};step()}
+function toast(msg){const d=document.createElement('div');d.className='toast';d.textContent=msg;document.body.appendChild(d);requestAnimationFrame(()=>d.classList.add('on'));setTimeout(()=>{d.classList.remove('on');setTimeout(()=>d.remove(),400)},3200)}
 function streakInfo(){const days=new Set(S.res.map(r=>r.d));let n=0,d=today(),freeze=0,used=[];if(!days.has(d))d=addDays(d,-1);
   for(let g=0;g<2000;g++){if(days.has(d)){n++;d=addDays(d,-1);continue}const last=used.filter(u=>daysBetween(u,d)<7).length;if(n>0&&last<1&&days.has(addDays(d,-1))){used.push(d);d=addDays(d,-1);continue}break}
   return{n,freeze:used.length,today:days.has(today())}}
@@ -236,7 +250,7 @@ const prof=()=>`Nutzer: ${S.set.name}, ${S.set.about}\nZiele: ${S.goals}${pathCt
 /* ================= KI ================= */
 function fixJ(t){let o='',q=false,e=false;for(const ch of t){if(q){if(e){e=false;o+=ch;continue}if(ch==='\\'){e=true;o+=ch;continue}if(ch==='"'){q=false;o+=ch;continue}if(ch==='\n'){o+='\\n';continue}if(ch==='\r')continue;if(ch==='\t'){o+='\\t';continue}o+=ch}else{if(ch==='"')q=true;o+=ch}}return o.replace(/,\s*([}\]])/g,'$1')}
 function parseJ(c){c=String(c).replace(/<think>[\s\S]*?<\/think>/g,'').replace(/```(json)?/g,'');const ia=c.indexOf('['),io=c.indexOf('{');const arr=ia>=0&&(io<0||ia<io);const a=arr?ia:io,b=arr?c.lastIndexOf(']'):c.lastIndexOf('}');if(a<0||b<a)throw new Error('BADJSON');const t=c.slice(a,b+1);try{return JSON.parse(t)}catch(e){try{return JSON.parse(fixJ(t))}catch(e2){throw new Error('BADJSON')}}}
-const VER='33';
+const VER='34';
 const GMODELS=['gemini-flash-lite-latest','gemini-3.1-flash-lite','gemini-3.5-flash-lite','gemini-2.5-flash-lite','gemini-flash-latest'];
 let lastCall=0;
 const waitVisible=()=>document.hidden?new Promise(r=>{const f=()=>{if(!document.hidden){document.removeEventListener('visibilitychange',f);r()}};document.addEventListener('visibilitychange',f)}):Promise.resolve();
@@ -352,6 +366,29 @@ ${lernCtx()}
 Stil: klar, konkret, gründlich genug, dass er es wirklich versteht, aber ohne Füllwörter. Erst verständlich erklären, IMMER mit konkretem Beispiel, wenn irgend möglich mit Skizze (er lernt besser mit Bildern), dann üben. Keine Floskeln. Formeln als Klartext mit Unicode (x², √, ·, ≤, →, Vektoren als u⃗), KEIN LaTeX. Antworte ausschließlich mit gültigem JSON auf Deutsch.`;
 const fmt=(w,z)=>BLKFMT.replace('WORTZAHL',`max. ${w} Wörter`).replace('ZEIT',z);
 const BLKFMT=`{"titel":"...","erklaerung":"WORTZAHL","beispiel":"immer ein konkretes Beispiel, bei Mathe/Physik vollständig durchgerechnet","schritte":["Vorgehen bzw. Ursache-Wirkungs-Kette in 3-7 Schritten"],"svg":"wenn irgend möglich eine schöne, klare Skizze wie in einem guten Schulbuch: <svg viewBox='0 0 320 220' xmlns='http://www.w3.org/2000/svg'> mit line, rect (rx für runde Ecken), path, circle, polygon, Pfeilspitzen über marker, dezentem Koordinatensystem wenn passend, Farben #007aff (blau), #ff9500 (orange), #34c759 (grün), #ff3b30 (rot), #af52de (lila), halbtransparente Flächen (opacity 0.15-0.3), Linienstärke 2-3, und text-Beschriftungen (font-size 12-14, nicht überlappend; im SVG-Text keine Kombinationszeichen wie u⃗, sondern z. B. \"u1\" oder \"Vektor u\"), sonst leerer String","check":{"frage":"eine kurze Verständnisfrage zur Erklärung (nicht die Übung)","optionen":["3-4 kurze Antwortmöglichkeiten, plausible Fehlvorstellungen als falsche Optionen"],"richtig":0,"warum":"1 Satz, warum die richtige stimmt"},"aufgabe":"EINE Übung, in ZEIT lösbar, ohne Lösung","tipp":"Denkanstoß ohne Lösung","kriterien":"woran eine sehr gute Antwort erkennbar ist, inkl. vollständiger richtiger Lösung"}`;
+const FOTO=[['blacksmith working','Schmied'],['baker kneading dough','Bäcker'],['car mechanic workshop','Kfz-Mechaniker'],['carpenter workshop','Tischler'],['farmer field work','Landwirt'],['fisherman boat nets','Fischer'],['chef kitchen cooking','Koch'],['construction worker site','Bauarbeiter'],['house painter painting wall','Maler'],['beekeeper hives','Imker'],['potter wheel clay','Töpfer'],['welder welding','Schweißer'],['violinist playing','Geiger'],['gardener planting','Gärtner'],['firefighter equipment','Feuerwehrmann'],['nurse hospital','Pflegekraft'],['surgeon operating','Chirurg'],['butcher shop','Metzger'],['tailor sewing','Schneider'],['watchmaker repairing watch','Uhrmacher'],['shoemaker cobbler','Schuster'],['electrician wiring','Elektriker'],['marathon runner','Läufer'],['rock climber','Kletterer'],['cyclist road race','Radsportler'],['boxer training','Boxer'],['street musician guitar','Straßenmusiker'],['scientist laboratory','Laborwissenschaftler'],['pilot cockpit','Pilot'],['barista coffee','Barista']];
+async function commonsPhoto(term){
+  const u=`https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch=${encodeURIComponent('filetype:bitmap '+term)}&gsrnamespace=6&gsrlimit=15&prop=imageinfo&iiprop=url|extmetadata|size&iiurlwidth=900&format=json&origin=*`;
+  const j=await (await fetch(u)).json();
+  const pages=Object.values(j.query?.pages||{}).map(p=>({p,ii:p.imageinfo?.[0]})).filter(x=>x.ii?.thumburl&&x.ii.width>=500&&/jpe?g/i.test(x.ii.thumburl));
+  if(!pages.length)return null;
+  const {p,ii}=pages[Math.floor(Math.random()*Math.min(pages.length,8))];const m=ii.extmetadata||{};
+  const strip=h=>String(h||'').replace(/<[^>]*>/g,'').trim();
+  const blob=await (await fetch(ii.thumburl)).blob();if(blob.size>2.5e6)return null;
+  const data=await new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>res(fr.result);fr.onerror=rej;fr.readAsDataURL(blob)});
+  return{url:ii.thumburl,data,page:ii.descriptionurl,autor:strip(m.Artist?.value).slice(0,80)||'unbekannt',lizenz:strip(m.LicenseShortName?.value)||'siehe Quelle',titel:p.title.replace(/^File:/,'')};
+}
+async function photoDeduction(lv){
+  const mode=S.dedMode||'mit';const [term,beruf]=FOTO[Math.floor(Math.random()*FOTO.length)];
+  const ph=await commonsPhoto(term);if(!ph)return null;
+  const sys=`Du bist ein Lehrer für Beobachtung und Deduktion im Stil von Sherlock Holmes, mit echtem Wissen aus Kriminalistik und Verhaltensforschung. Antworte ausschließlich mit gültigem JSON auf Deutsch.`;
+  const txt=`Das Foto stammt aus einer Suche nach "${term}" (vermutlich: ${beruf}). Schau es dir genau an und beschreibe nur, was wirklich zu sehen ist. Schwierigkeitsstufe ${lv}/10.
+Erstelle eine Deduktionsübung: Der Schüler soll aus sichtbaren Details ableiten, z. B. Beruf oder Tätigkeit, Händigkeit, Erfahrung, Umgebung, was die Person gerade tut oder gleich tun wird. Jeweils mit Indiz und Wahrscheinlichkeit.
+Format: {"titel":"kurzer Titel ohne die Lösung","aufgabe":"Arbeitsauftrag, ohne die Lösung zu verraten","hinweise":["4-6 konkrete Stellen im Bild, auf die er achten soll, OHNE die Schlussfolgerung (z. B. 'Achte auf die Unterarme und die Schürze')"],"loesung":"was man ableiten kann, jeweils Indiz → Schluss mit Wahrscheinlichkeit","kriterien":"woran eine sehr gute Deduktion erkennbar ist","lehre":"eine allgemeine Deduktions-Lehre aus diesem Bild, 1-2 Sätze"}`;
+  let b=await ai(sys,[{role:'user',content:[{type:'text',text:txt},{type:'image_url',image_url:{url:ph.data}}]}]);if(Array.isArray(b))b=b[0]||{};
+  if(!b.aufgabe||!b.loesung)return null;
+  return{kat:'deduktion',blk:1,foto:{url:ph.url,page:ph.page,autor:ph.autor,lizenz:ph.lizenz},mode,titel:b.titel||'Was verrät dieses Foto?',thema:'Foto-Deduktion',erklaerung:b.lehre||'',schritte:[],aufgabe:b.aufgabe,hinweise:Array.isArray(b.hinweise)?b.hinweise:[],hintN:mode==='mit'?99:0,loesung:b.loesung,kriterien:(b.kriterien||'')+'\nRichtige Deduktion laut Bild: '+b.loesung,ans:'',grade:null,showTip:false};
+}
 async function genBlock(k,wdh){
   const C=S.curr,tr=C.tries[k]||0,okc=C.ok[k]||0,last=C.last[k]||'';
   let user,thema='',idx=C[k]??0;
@@ -391,6 +428,8 @@ Format: {"titel":"kurzer Titel","aufgabe":"vollständige Aufgabe mit a), b), c) 
     thema=ARGL[idx%ARGL.length];
     user=`${lvTxt}Argumentationstechnik: "${thema}". ${again}Erkläre kurz, was sie ist und warum sie wirkt, ein Beispiel als kurzer Dialog, Schritte zur Anwendung und wie man sie erkennt bzw. kontert. Zeit für diesen Block: ca. 1,5 Minuten. Übung: eine konkrete Alltagssituation, in der er in 3-5 Sätzen argumentiert oder kontert.\nFormat: ${fmt(80,'ca. 1 Minute')}`;
   }else{
+    const lvD=(S.lvlB||{}).deduktion??1;
+    if(S.set.foto!==false&&(S.dedCount=(S.dedCount||0)+1)%2===0||S.set.foto!==false&&lvD>=3){try{const f=await photoDeduction(lvD);if(f)return f}catch(e){}}
     thema=DEDL[idx%DEDL.length];const dom=WISSEN[(S.res.length+new Date().getDate())%WISSEN.length];
     user=`${lvTxt}Deduktion wie Sherlock Holmes: Menschen lesen. Technik: "${thema}". Zeit: ca. 1,5 Minuten. Erkläre kurz, welche konkreten Hinweise es gibt und was sie bedeuten (mit realistischen Wahrscheinlichkeiten, nicht als Gewissheit, und was echte Forschung bzw. Praxis dazu sagt). Ein Beispiel. Liefere IMMER eine Skizze als SVG: eine einfache Figur, Hand oder Szene mit markierten und beschrifteten Indizien (z. B. Uhr am rechten Handgelenk, Tintenfleck an der linken Handkante, Schwielen, abgelaufene Schuhsohle). Übung: Beschreibe eine Person so konkret, als sähe er sie (5-7 Sätze, mit unscheinbaren Hinweisen). Er soll ableiten, z. B. Beruf, Links- oder Rechtshänder, Hobby, woher sie gerade kommt, und jede Schlussfolgerung mit Indiz und Wahrscheinlichkeit begründen. Eindeutig genug lösbar.\nFormat: ${fmt(90,'ca. 1 Minute')}`;
   }
@@ -471,12 +510,12 @@ Prüfe Inhalt und Logik, dann Präzision und Stil. Zeige, was ein Profi zusätzl
 ${prof()}
 Antworte ausschließlich mit gültigem JSON auf Deutsch.`;
   const known=Object.keys(S.err).slice(-60).join('; ')||'keine';
-  const user=`Kategorie: ${CATS[t.kat].n} (Stufe ${lvl(t.kat).toFixed(1)}/5)\nAufgabe: ${t.aufgabe}\n${t.wort?`Wort: ${t.wort}\nKorrekte Bedeutung: ${t.bedeutung}\n`:''}${t.tech?`Geübte Technik: ${S.tech[t.tech]?.titel}: ${S.tech[t.tech]?.kern}\n`:''}${t.err?`Diese Aufgabe trainiert gezielt den Fehler "${t.err}". Nenne ihn in fehlertypen nur, wenn er wieder auftritt.\n`:''}${t.transfer?`Versteckt nützliche, früher gelernte Technik: "${t.transfer}". Bewerte mit, ob er sie erkannt oder genutzt hat, und erwähne es.\n`:''}${t.blitz?'Unter Zeitdruck geschrieben (45 Sekunden): Bewerte Reaktionsqualität und Wirkung, nicht Länge oder Ausführlichkeit.\n':''}${t.spoken?'Die Antwort wurde per Diktat GESPROCHEN: Bewerte sie als gesprochene Sprache (Struktur, Füllwörter, Klarheit, Wirkung), ignoriere Zeichensetzung und Groß-/Kleinschreibung.\n':''}${['logik','praxis','wissen','mathe','physik'].includes(t.kat)?'Rechne bzw. leite die Lösung zuerst selbst vollständig und sorgfältig her (Einheiten, Zwischenschritte), bevor du bewertest. Bewerte erst danach.\n':''}${t.ueb?`Er hat ${t.tipN||0} von 3 Tipps genutzt${t.showSol?' und die Lösung vor der Abgabe angesehen (dann höchstens 4 Punkte)':''}. Bewerte jede Teilaufgabe einzeln und nenne im Fazit, welche Teilaufgaben richtig waren.\n`:''}Bewertungskriterien: ${t.kriterien}\n\nAntwort:\n"""${t.ans}"""\n\nBereits bekannte Fehlertypen (gleiche Bezeichnung wiederverwenden, wenn passend): ${known}\n\nFormat:\n{"punkte_inhalt":ganze Zahl 0-10 NUR für den Inhalt,"abzug_sprache":0 oder 1 (Sprachfehler, höchstens 1),"punkte":punkte_inhalt minus abzug_sprache,"fazit":"ein Satz","gut":"was wirklich gut war","besser":"konkret, was fehlt oder falsch ist und wie es besser geht","profi":"was ein Profi zusätzlich gesehen oder gemacht hätte","fehler":["falsch → richtig"],"fehlertypen":["kurze, stabile Bezeichnung jedes Fehlers, der wiederkehren kann, z. B. 'Komma vor Nebensatz', 'Grenzfälle nicht geprüft', 'Bedürfnis des Gegenübers ignoriert', 'zu lang statt auf den Punkt'"],"fehlerstelle":"wo genau sein ERSTER Fehler passiert (Schritt/Zeile) und warum er falsch ist, 1-2 Sätze; leer wenn alles richtig","korrektur":"SEINE Antwort, möglichst wörtlich übernommen, nur an den falschen Stellen korrigiert. Jede Korrektur genau so markieren: [[falsch→richtig]]. Behalte seinen Lösungsweg und seine Reihenfolge bei. Fehlt etwas, ergänze es am passenden Ort als [[→Ergänzung]]. Ist sein Ansatz grundsätzlich falsch, übernimm seine richtigen Schritte und führe ab dem ersten falschen Schritt mit [[…→…]] richtig weiter.","schritte_check":[{"text":"seine Schritte bzw. Teilaussagen in Kurzform, in seiner Reihenfolge","ok":true,"hinweis":"nur bei Fehler: was genau falsch ist, 1 kurzer Satz"}],"besserer_weg":"nur wenn es einen deutlich kürzeren, eleganteren oder robusteren Weg gibt: kurz beschreiben und warum er besser ist; sonst leer","muster":"nur zusätzlich: eine kurze Musterlösung"}
+  const user=`Kategorie: ${CATS[t.kat].n} (Stufe ${lvl(t.kat).toFixed(1)}/5)\nAufgabe: ${t.aufgabe}\n${t.wort?`Wort: ${t.wort}\nKorrekte Bedeutung: ${t.bedeutung}\n`:''}${t.tech?`Geübte Technik: ${S.tech[t.tech]?.titel}: ${S.tech[t.tech]?.kern}\n`:''}${t.err?`Diese Aufgabe trainiert gezielt den Fehler "${t.err}". Nenne ihn in fehlertypen nur, wenn er wieder auftritt.\n`:''}${t.transfer?`Versteckt nützliche, früher gelernte Technik: "${t.transfer}". Bewerte mit, ob er sie erkannt oder genutzt hat, und erwähne es.\n`:''}${t.blitz?'Unter Zeitdruck geschrieben (45 Sekunden): Bewerte Reaktionsqualität und Wirkung, nicht Länge oder Ausführlichkeit.\n':''}${t.spoken?'Die Antwort wurde per Diktat GESPROCHEN: Bewerte sie als gesprochene Sprache (Struktur, Füllwörter, Klarheit, Wirkung), ignoriere Zeichensetzung und Groß-/Kleinschreibung.\n':''}${['logik','praxis','wissen','mathe','physik'].includes(t.kat)?'Rechne bzw. leite die Lösung zuerst selbst vollständig und sorgfältig her (Einheiten, Zwischenschritte), bevor du bewertest. Bewerte erst danach.\n':''}${t.foto?`Foto-Deduktion im Modus "${t.mode}". ${t.mode==='ohne'?`Er hat ${t.hintN||0} Hinweise aufgedeckt (je Hinweis 1 Punkt weniger).`:'Hinweise waren sichtbar.'} Bewerte, ob seine Schlüsse aus echten Indizien kommen und plausible Wahrscheinlichkeiten haben.\n`:''}${t.ueb?`Er hat ${t.tipN||0} von 3 Tipps genutzt${t.showSol?' und die Lösung vor der Abgabe angesehen (dann höchstens 4 Punkte)':''}. Bewerte jede Teilaufgabe einzeln und nenne im Fazit, welche Teilaufgaben richtig waren.\n`:''}Bewertungskriterien: ${t.kriterien}\n\nAntwort:\n"""${t.ans}"""\n\nBereits bekannte Fehlertypen (gleiche Bezeichnung wiederverwenden, wenn passend): ${known}\n\nFormat:\n{"punkte_inhalt":ganze Zahl 0-10 NUR für den Inhalt,"abzug_sprache":0 oder 1 (Sprachfehler, höchstens 1),"punkte":punkte_inhalt minus abzug_sprache,"fazit":"ein Satz","gut":"was wirklich gut war","besser":"konkret, was fehlt oder falsch ist und wie es besser geht","profi":"was ein Profi zusätzlich gesehen oder gemacht hätte","fehler":["falsch → richtig"],"fehlertypen":["kurze, stabile Bezeichnung jedes Fehlers, der wiederkehren kann, z. B. 'Komma vor Nebensatz', 'Grenzfälle nicht geprüft', 'Bedürfnis des Gegenübers ignoriert', 'zu lang statt auf den Punkt'"],"fehlerstelle":"wo genau sein ERSTER Fehler passiert (Schritt/Zeile) und warum er falsch ist, 1-2 Sätze; leer wenn alles richtig","korrektur":"SEINE Antwort, möglichst wörtlich übernommen, nur an den falschen Stellen korrigiert. Jede Korrektur genau so markieren: [[falsch→richtig]]. Behalte seinen Lösungsweg und seine Reihenfolge bei. Fehlt etwas, ergänze es am passenden Ort als [[→Ergänzung]]. Ist sein Ansatz grundsätzlich falsch, übernimm seine richtigen Schritte und führe ab dem ersten falschen Schritt mit [[…→…]] richtig weiter.","schritte_check":[{"text":"seine Schritte bzw. Teilaussagen in Kurzform, in seiner Reihenfolge","ok":true,"hinweis":"nur bei Fehler: was genau falsch ist, 1 kurzer Satz"}],"besserer_weg":"nur wenn es einen deutlich kürzeren, eleganteren oder robusteren Weg gibt: kurz beschreiben und warum er besser ist; sonst leer","muster":"nur zusätzlich: eine kurze Musterlösung"}
 WICHTIG: Die Korrektur baut auf SEINER Antwort auf, nicht auf einem eigenen, anderen Lösungsweg.`;
   const g=await ai(sys,user);
   if(g.punkte_inhalt!=null&&t.kat!=='sprache'){const inh=Math.round(+g.punkte_inhalt||0),ab=Math.min(1,Math.max(0,Math.round(+g.abzug_sprache||0)));g.punkte=inh-ab}
   g.punkte=Math.max(0,Math.min(10,Math.round(+g.punkte||0)));
-  const first=!t.grade;if(first){t.first=g.punkte;t.ans0=t.ans}t.grade=g;
+  const first=!t.grade;const lvBefore=lvlOf(xpOf());if(first){t.first=g.punkte;t.ans0=t.ans}t.grade=g;
   if(!first&&t.ans0!=null&&t.ans===t.ans0){const r=[...S.res].reverse().find(x=>x.d===today()&&x.title===t.titel&&x.cat===t.kat);if(r){r.score=g.punkte;r.fazit=g.fazit;r.besser=g.besser}t.first=g.punkte}
   if(first){
     S.res.push({t:Date.now(),d:today(),cat:t.kat,score:g.punkte,title:t.titel,fazit:g.fazit,besser:g.besser,test:day.type==='test'});
@@ -488,13 +527,18 @@ WICHTIG: Die Korrektur baut auf SEINER Antwort auf, nicht auf einem eigenen, and
     if(t.abruf&&S.tech[t.abruf]){const x=S.tech[t.abruf];if(g.punkte>=7){x.box=Math.min(5,(x.box||1)+1);x.due=addDays(today(),[1,2,4,8,16,32][x.box])}else{x.box=1;x.due=addDays(today(),1);if(g.punkte<4)x.relearn=true}}
     if(t.tech&&S.tech[t.tech]){const x=S.tech[t.tech];if(g.punkte<5){x.relearn=true;x.due=today()}else if(g.punkte>=8){x.box=Math.max(x.box||1,4);x.due=addDays(today(),14)}}
   }
-  if(first&&t.blk){S.lvlB=S.lvlB||{};const L0=S.lvlB[t.kat]??1;S.lvlB[t.kat]=Math.max(1,Math.min(10,L0+(g.punkte>=8?1:g.punkte<5?-1:0)))}
+  if(first&&t.foto){S.dedStreak=g.punkte>=8?(S.dedStreak||0)+1:g.punkte<5?Math.min(0,(S.dedStreak||0))-1:(S.dedStreak||0);
+    if((S.dedMode||'mit')==='mit'&&S.dedStreak>=3){S.dedMode='ohne';S.dedStreak=0;S.toast='Stark! Foto-Deduktion jetzt ohne Hinweise.'}
+    else if(S.dedMode==='ohne'&&S.dedStreak<=-2){S.dedMode='mit';S.dedStreak=0;S.toast='Foto-Deduktion wieder mit Hinweisen. Das ist kein Rückschritt.'}}
+  if(first&&t.blk){S.lvlB=S.lvlB||{};const L0=S.lvlB[t.kat]??1;S.lvlB[t.kat]=Math.max(1,Math.min(10,L0+(g.punkte>=8?1:g.punkte<5?-1:0)));if(S.lvlB[t.kat]>L0)S.toast=S.toast||`${BLKN[t.kat]||'Block'}: Stufe ${S.lvlB[t.kat]} freigeschaltet`}
   if(first&&t.blk&&!t.ueb&&!['wort','awissen'].includes(t.kat)&&!t.wdh){const k=t.kat,C=S.curr;
     if(k==='mathe'||k==='physik'){if(g.punkte>=8){C.ok[k]=(C.ok[k]||0)+1;C.tries[k]=0;if(C.ok[k]>=2){C[k]=(t.idx??C[k])+1;C.ok[k]=0}}else if(g.punkte<5){C.tries[k]=(C.tries[k]||0)+1;C.last[k]=g.besser||''}}
     else{if(g.punkte>=5||(C.tries[k]||0)>=1){C[k]=(t.idx??C[k])+1;C.tries[k]=0}else{C.tries[k]=(C.tries[k]||0)+1;C.last[k]=g.besser||''}}
     const id=k+':'+(t.idx??0);if(!S.tech[id])S.tech[id]={titel:t.titel,kern:t.erklaerung,kontern:(t.schritte||[]).join(' → '),mod:'blk',d:today(),box:1,due:addDays(today(),1)}}
   if(first&&t.mini&&!day.tasks.some(x=>x.mini&&!x.grade)){S.planDirty=true}
   if(first&&!day.dossier&&day.tasks.length&&day.tasks.every(x=>x.grade))day.needDossier=true;
+  if(first){const lvA=lvlOf(xpOf());if(lvA>lvBefore)S.toast=`Level ${lvA} erreicht!`;
+    if(day.type==='lern'&&!day.cele&&day.tasks.length&&day.tasks.every(x=>x.grade)){day.cele=1;S.cele=1;S.toast=S.toast||'Tagesziel geschafft!'}}
   save();maybeCycle();
 }
 async function wiki(term,lang='de'){
@@ -761,7 +805,7 @@ function vHeute(){
     const R0=34,C0=2*Math.PI*R0,frac=tot?done/tot:0,st=streakInfo();
     const icon=k=>({wort:'Aa',awissen:'i',mathe:'∑',mueb:'∑',physik:'⚡︎',pueb:'⚡︎',argument:'❝',deduktion:'◎'}[k]||'•');
     return cyc()+inc+miniCard()+warmCard()+`<div class="card today"><div class="ring"><svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="${R0}" class="rbg"/><circle cx="40" cy="40" r="${R0}" class="rfg" stroke-dasharray="${C0}" stroke-dashoffset="${C0*(1-frac)}" transform="rotate(-90 40 40)"/></svg><b>${done}/${tot}</b></div>
-      <div><h2 style="margin:0">${done>=tot&&tot?'Alles geschafft':'Dein Tagesziel'}</h2><p class="mut" style="margin:2px 0 0">${pts} Punkte heute${st.n?` · ${st.n} Tage in Folge`:''}${st.freeze?' · 1 Ausweich-Tag genutzt':''}</p></div></div>
+      <div style="flex:1"><h2 style="margin:0">${done>=tot&&tot?'Alles geschafft':'Dein Tagesziel'}</h2><p class="mut" style="margin:2px 0 6px">${pts} Punkte heute${st.n?` · ${st.n} Tage in Folge`:''}${st.freeze?' · 1 Ausweich-Tag genutzt':''}</p>${(()=>{const xp=xpOf(),l=lvlOf(xp),a=lvlXp(l),b=lvlXp(l+1);return `<div class="lvl"><b>Level ${l}</b><div><i style="width:${Math.round((xp-a)/(b-a)*100)}%"></i></div><span>${b-xp} XP</span></div>`})()}</div></div>
       <div class="card list">${d.tasks.map((t,i)=>`<button class="lrow b-${t.kat}" data-a="open" data-i="${i}"><span class="lic">${icon(t.kat)}</span><span class="ltx"><b>${esc(BLKN[t.kat]||CATS[t.kat]?.n)}</b><span>${esc(t.titel||'')}</span></span><span class="lst">${t.grade?`<i class="${t.grade.punkte>=8?'g':t.grade.punkte>=5?'m':'b'}">${t.grade.punkte}</i>`:`${BMIN[t.kat]||2} Min.`}</span></button>`).join('')}</div>`+
       (done<tot&&d.tasks.length?`<div class="row" style="margin-bottom:14px"><button class="p" data-a="open" data-i="${Math.max(0,d.tasks.findIndex(x=>!x.grade))}">${done?'Weiterlernen':'Los geht’s'}</button></div>`:'')+fin+backup;
   }
@@ -797,6 +841,21 @@ function fbChips(t,i){
   <div class="chips">${['leicht','passt','schwer'].map(v=>`<button data-a="fbd" data-i="${i}" data-v="${v}" class="${t.fbd===v?'on':''}">${{leicht:'Zu leicht',passt:'Passt',schwer:'Zu schwer'}[v]}</button>`).join('')}</div>
   ${lesson?`<div class="mut" style="margin-top:8px">Was hat dir am meisten geholfen?</div><div class="chips">${Object.entries(HELPN).filter(([h])=>h!=='check'||t.check).map(([h,n])=>`<button data-a="fbh" data-i="${i}" data-v="${h}" class="${(t.fbh||[]).includes(h)?'on':''}">${n}</button>`).join('')}</div>`:''}</div>`;
 }
+function fotoCard(t,i){
+  const g=t.grade,b=busy['g'+i];const col=g?(g.punkte>=8?'var(--ok)':g.punkte>=5?'var(--mid)':'var(--bad)'):'';const H=t.hinweise||[],n=Math.min(t.hintN||0,H.length);
+  return `<div class="card blk b-deduktion" id="c${i}">
+  <span class="chip">Foto-Deduktion</span><span class="kat2"> ${t.mode==='ohne'?'ohne Hinweise · Profi-Modus':'mit Hinweisen'}</span>
+  <h2 style="margin-top:8px">${esc(t.titel)}</h2>
+  <figure class="photo"><img src="${esc(t.foto.url)}" alt="Foto für die Deduktionsübung" loading="lazy"><figcaption>Foto: ${esc(t.foto.autor)} · ${esc(t.foto.lizenz)} · <a href="${esc(t.foto.page)}" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a></figcaption></figure>
+  <div class="task">${esc(t.aufgabe)}</div>
+  ${n?`<h3>Achte auf</h3><ol class="steps">${H.slice(0,n).map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`:''}
+  <textarea id="a${i}" data-i="${i}" style="min-height:120px;margin-top:10px" placeholder="Indiz → Schluss (Wahrscheinlichkeit) …">${esc(t.ans)}</textarea>
+  <div class="row">${!g&&n<H.length?`<button data-a="dhint" data-i="${i}">Hinweis ${n+1} von ${H.length}</button>`:''}
+  <button class="p" data-a="grade" data-i="${i}" ${b?'disabled':''}>${b?'<span class="spin"></span>KI prüft':g?'Nochmal prüfen':'Abgeben'}</button></div>
+  <div class="err" id="e${i}"></div>
+  ${g?`<div class="fb"><div class="score"><b style="color:${col}">${g.punkte}/10</b><span>${esc(g.fazit)}</span></div>${fixBox(g)}<details open><summary>Was Sherlock gesehen hätte</summary><div class="txt">${esc(t.loesung)}</div></details>${t.erklaerung?`<div class="better"><b>Merke:</b> ${esc(t.erklaerung)}</div>`:''}${fbChips(t,i)}</div>`:''}
+  </div>`;
+}
 function uebCard(t,i){
   const g=t.grade,b=busy['g'+i];const col=g?(g.punkte>=8?'var(--ok)':g.punkte>=5?'var(--mid)':'var(--bad)'):'';const n=t.tipN||0;
   return `<div class="card blk b-${t.kat} ${g?'done':''}" id="c${i}">
@@ -814,6 +873,7 @@ function uebCard(t,i){
   </div>`;
 }
 function blockCard(t,i){
+  if(t.foto)return fotoCard(t,i);
   if(t.ueb)return uebCard(t,i);
   const g=t.grade,b=busy['g'+i],bk=busy['re'+i]||busy['sk'+i];
   const col=g?(g.punkte>=8?'var(--ok)':g.punkte>=5?'var(--mid)':'var(--bad)'):'';
@@ -1022,7 +1082,8 @@ function vStand(){
   const chart=pts.length>1?`<svg viewBox="0 0 320 120" style="width:100%;height:140px"><line x1="10" x2="310" y1="40" y2="40" stroke="currentColor" opacity=".2" stroke-dasharray="4"/><text x="312" y="43" font-size="9" fill="currentColor" opacity=".6">7</text><polyline fill="none" stroke="var(--acc2)" stroke-width="3" points="${pts.map(p=>p.join(',')).join(' ')}"/>${pts.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="3.5" fill="var(--acc2)"/>`).join('')}</svg>`:'<p class="mut">Erscheint nach zwei Trainingswochen.</p>';
   const tests=Object.entries(S.days).filter(([,x])=>x.type==='test');
   const cmp=tests.length>=2?(()=>{const sc=d=>Object.fromEntries(d.tasks.filter(t=>t.grade).map(t=>[t.kat,t.first??t.grade.punkte]));const a=sc(tests[0][1]),b=sc(tests[tests.length-1][1]);return `<div class="card"><h2>Test-Vergleich</h2><p class="mut">${esc(tests[0][0])} → ${esc(tests[tests.length-1][0])}</p>${DAILY.filter(k=>a[k]!=null&&b[k]!=null).map(k=>`<div class="bar"><span>${esc(CATS[k].n)}</span><div><i style="width:${b[k]*10}%"></i></div><span>${a[k]}→${b[k]}</span></div>`).join('')}</div>`})():'';
-  return dossierCards()+`<div class="stats"><div><b>${streak}</b><span>Tage in Folge</span></div><div><b>${S.res.length}</b><span>Aufgaben</span></div><div><b>${S.words.length}</b><span>Wörter</span></div><div><b>${Object.keys(S.tech).length}</b><span>Techniken</span></div></div>
+  const bd=badges();
+  return dossierCards()+`<div class="card"><h2>Abzeichen</h2><p class="mut">${bd.filter(x=>x[2]).length} von ${bd.length} · Level ${lvlOf(xpOf())} · ${xpOf()} XP</p><div class="badges">${bd.map(([n,d,ok])=>`<div class="badge ${ok?'ok':''}"><span>${ok?'★':'☆'}</span><b>${esc(n)}</b><small>${esc(d)}</small></div>`).join('')}</div></div><div class="stats"><div><b>${streak}</b><span>Tage in Folge</span></div><div><b>${S.res.length}</b><span>Aufgaben</span></div><div><b>${S.words.length}</b><span>Wörter</span></div><div><b>${Object.keys(S.tech).length}</b><span>Techniken</span></div></div>
   <div class="card" style="margin-top:14px"><h2>Fortschritt pro Woche</h2><p class="mut">Ø Punkte der letzten 12 Wochen. Weil die Aufgaben mitwachsen, bedeutet eine gleichbleibende Linie trotzdem Fortschritt: Die Stufen steigen.</p>${chart}</div>${cmp}
   <div class="card"><h2>Ø Punkte je Bereich</h2><p class="mut">Letzte 10 pro Bereich. Ziel: um 7. Darüber wird es schwerer, darunter leichter.</p>${bars}</div>
   <div class="card"><h2>KI-Auswertung</h2>
@@ -1063,7 +1124,7 @@ function vSetup(){
   <label for="lang">Fremdsprache</label><input id="lang" value="${esc(s.lang)}">
   <label for="name">Vorname</label><input id="name" value="${esc(s.name)}">
   <label for="about">Über mich</label><textarea id="about" style="min-height:80px">${esc(s.about)}</textarea></div>
-  <div class="card"><h2>Tägliche Blöcke</h2>${BLK.map(k=>`<label class="chk"><input type="checkbox" data-blk="${k}" ${s.blk[k]!==false?'checked':''}>${esc(BLKN[k])}</label>`).join('')}</div>
+  <div class="card"><h2>Tägliche Blöcke</h2><label class="chk"><input type="checkbox" id="fotoset" ${s.foto!==false?'checked':''}>Echte Fotos bei Deduktion (Wikimedia Commons, braucht ein Modell mit Bilderkennung wie Gemini)</label>${BLK.map(k=>`<label class="chk"><input type="checkbox" data-blk="${k}" ${s.blk[k]!==false?'checked':''}>${esc(BLKN[k])}</label>`).join('')}</div>
   <div class="card"><h2>Sicherung</h2><p class="mut">Das Backup ist unverschlüsselt und ohne API-Key. Sicher aufbewahren.</p>
   <div class="row"><button data-a="exp">Backup kopieren</button><button data-a="dl">Als Datei</button></div>
   <label for="imp">Backup einfügen</label><textarea id="imp" style="min-height:70px"></textarea>
@@ -1072,6 +1133,7 @@ function vSetup(){
 }
 const FLAME='<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 2c1 4 5 5.5 5 11a5 5 0 0 1-10 0c0-2.5 1.3-4 2.5-5 .2 1.8 1 3 2.5 3.5C11 9 10.5 5.5 12 2z" fill="currentColor"/></svg>';
 function render(){
+  setTimeout(()=>{if(S.toast){const m=S.toast;S.toast='';save();toast(m)}if(S.cele){S.cele=0;save();confetti()}},60);
   try{const st=streakInfo(),el=$('streak');if(el){el.hidden=locked||!st.n;el.className='streak'+(st.today?' on':'');el.innerHTML=FLAME+'<b>'+st.n+'</b>'}}catch(e){}
   document.body.classList.toggle('locked',locked);
   const V={lock:vLock,heute:vHeute,plan:vPlan,coach:vCoach,sport:vSport,stand:vStand,setup:vSetup}[locked?'lock':view];
@@ -1104,6 +1166,7 @@ $('v').addEventListener('change',e=>{
   if(t.id==='min'||t.id==='words'){S.set[t.id]=+t.value;save()}
   if(t.id==='selm'||t.id==='selp'){const k=t.id==='selm'?'mathe':'physik';S.curr[k]=+t.value;S.curr.ok[k]=0;S.curr.tries[k]=0;save();render()}
   if(t.dataset.blk){S.set.blk[t.dataset.blk]=t.checked;save()}
+  if(t.id==='fotoset'){S.set.foto=t.checked;save()}
 });
 $('v').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='pw')$('v').querySelector('[data-a=unlock]')?.click()});
 $('v').addEventListener('click',async e=>{
@@ -1130,6 +1193,7 @@ $('v').addEventListener('click',async e=>{
   if(a==='open'){openI=i;render();scrollTo(0,0);return}
   if(a==='ov'){openI=null;render();scrollTo(0,0);return}
   if(a==='mcq'){const t=S.days[today()].tasks[i];if(t.chk==null){t.chk=+b.dataset.o;save();render();$('c'+i)?.querySelector('.mcq')?.scrollIntoView({block:'nearest'})}return}
+  if(a==='dhint'){const t=S.days[today()].tasks[i];t.hintN=(t.hintN||0)+1;save();render();return}
   if(a==='utip'){const t=S.days[today()].tasks[i];t.tipN=Math.min((t.tipN||0)+1,(t.tipps||[]).length);save();render();$('c'+i)?.scrollIntoView({block:'nearest'})}
   if(a==='usol'){if(!confirm('Lösung ansehen? Dann zählt die Aufgabe höchstens 4 Punkte.'))return;const t=S.days[today()].tasks[i];t.showSol=true;save();render();$('c'+i)?.scrollIntoView({block:'nearest'})}
   if(a==='reex'){await run('re'+i,()=>reexplain(i),'e'+i);$('c'+i)?.scrollIntoView({block:'start'})}
