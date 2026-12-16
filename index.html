@@ -236,7 +236,7 @@ const prof=()=>`Nutzer: ${S.set.name}, ${S.set.about}\nZiele: ${S.goals}${pathCt
 /* ================= KI ================= */
 function fixJ(t){let o='',q=false,e=false;for(const ch of t){if(q){if(e){e=false;o+=ch;continue}if(ch==='\\'){e=true;o+=ch;continue}if(ch==='"'){q=false;o+=ch;continue}if(ch==='\n'){o+='\\n';continue}if(ch==='\r')continue;if(ch==='\t'){o+='\\t';continue}o+=ch}else{if(ch==='"')q=true;o+=ch}}return o.replace(/,\s*([}\]])/g,'$1')}
 function parseJ(c){c=String(c).replace(/<think>[\s\S]*?<\/think>/g,'').replace(/```(json)?/g,'');const ia=c.indexOf('['),io=c.indexOf('{');const arr=ia>=0&&(io<0||ia<io);const a=arr?ia:io,b=arr?c.lastIndexOf(']'):c.lastIndexOf('}');if(a<0||b<a)throw new Error('BADJSON');const t=c.slice(a,b+1);try{return JSON.parse(t)}catch(e){try{return JSON.parse(fixJ(t))}catch(e2){throw new Error('BADJSON')}}}
-const VER='32';
+const VER='33';
 const GMODELS=['gemini-flash-lite-latest','gemini-3.1-flash-lite','gemini-3.5-flash-lite','gemini-2.5-flash-lite','gemini-flash-latest'];
 let lastCall=0;
 const waitVisible=()=>document.hidden?new Promise(r=>{const f=()=>{if(!document.hidden){document.removeEventListener('visibilitychange',f);r()}};document.addEventListener('visibilitychange',f)}):Promise.resolve();
@@ -405,8 +405,11 @@ async function makeLern(){
   const t=today(),K=progK,ks=BLK.filter(k=>S.set.blk[k]!==false),wdh=new Date().getDay()===0;
   let D=S.days[t];if(!D||D.type!=='lern'){D=S.days[t]={type:'lern',tasks:[],want:ks.length}}
   D.want=ks.length;save();
-  for(const k of ks){if(D.tasks.some(x=>x.kat===k))continue;setProg(`${BLKN[k]} wird vorbereitet (${D.tasks.length+1}/${ks.length}) …`,K);const b=await genBlock(k,wdh&&(k==='mathe'||k==='physik'));D.tasks.push(b);D.tasks.sort((a,b2)=>BLK.indexOf(a.kat)-BLK.indexOf(b2.kat));save();if(view==='heute')render()}
+  let fail=[],lastErr=null;
+  for(const k of ks){if(D.tasks.some(x=>x.kat===k))continue;setProg(`${BLKN[k]} wird vorbereitet (${D.tasks.length+1}/${ks.length}) …`,K);
+    try{const b=await genBlock(k,wdh&&(k==='mathe'||k==='physik'));D.tasks.push(b);D.tasks.sort((a,b2)=>BLK.indexOf(a.kat)-BLK.indexOf(b2.kat));save();if(view==='heute')render()}catch(e){fail.push(BLKN[k]);lastErr=e}}
   setProg('',K);
+  if(fail.length)throw new Error(`${fail.join(', ')} konnte${fail.length>1?'n':''} nicht geladen werden (${lastErr?.message||'Fehler'}). Alles andere ist da. Mit „Rest laden“ nochmal versuchen.`);
 }
 async function reexplain(i){
   const t=S.days[today()].tasks[i];
